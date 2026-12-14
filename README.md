@@ -91,7 +91,7 @@ Parameter | Value | Notes |
 Software | PostgreSQL 18.6 | |
 GUI | pgAdmin 4 v9.18 | |
 Database Name | alkhayat-renraku24 | |
-Database OID | 17277 | |
+Database OID | 18322 | |
 Encoding | UTF8 | Unicode, all languages are supported |
 Collation | Japanese_Japan.932 | Encoding is arranged to standard values of codepage 932 (Japanese, Shift-JIS) |
 Character Set | Japanese_Japan.932 | Encoding is arranged to standard values of codepage 932 (Japanese, Shift-JIS) |
@@ -159,6 +159,8 @@ Channel Numbers | Supported Language |
 30 | Malay (Bahasa Melayu) |
 31 | Vietnamese (Tiếng Việt) |
 32 | Thai (ภาษาไทย) |
+
+For channels 23 and 24, since they are intended to have multiple languages, it is recommended (but not mandatory) to insert language labels when presenting a topic or discussion, e.g., a language name or ISO 639 language code in the beginning of the title would be sufficient.
 
 ## News Sources
 

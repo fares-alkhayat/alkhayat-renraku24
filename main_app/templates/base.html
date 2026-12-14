@@ -13,57 +13,60 @@
         {% block head %}{% endblock head %}
     </head>
     <body>
-        <nav>
-            <a href="/">Alkhayat Renraku24</a>
-            <a href="/channel/" style="color: #ff0000;">Channels</a>
-            <a href="/goto/" style="color: #00ff00;">Go to...</a>
-            <a href="/rss/" style="color: #ffe000;">Today's Info</a>
-            <a href="/database/" style="color: #00c0ff;">Database</a>
-            <a href="https://fares-alkhayat.github.io/super-quiz/">Super Quiz</a>
-            {% if user.is_authenticated%}
-                <a href="/dashboard">Profile</a>
-                <a href="" onclick="alert('申し訳ございません。ただいま日本語版は公開のがありません。完了と公開について報告までお待ちください。Apologies for the inconvenience, but the Japanese translation has not been released yet. Please check back when it will be completed and published.')">日本語</a>
-                <form action="/auth/logout/" method="post">
-                    {% csrf_token %}
-                    <button>Logout</button>
-                </form>
+        <div id='navbar'>
 
-            {% else %}
-                <a href="/auth/login">Login</a>
-                <a href="/signup">Signup</a>
-            {% endif %}
-
-            <a href="https://github.com/fares-alkhayat/alkhayat-renraku24">v0.0.0</a>
-
-                <a href="https://time.is/UTC" id="time_is_link" rel="nofollow" style="font-size:16px">Time in UTC:</a>
-    <span id="UTC_za00" style="font-size:16px"></span>
-    <script src="//widget.time.is/en.js"></script>
-    <script>
-    time_is_widget.init({UTC_za00:{template:"DATE TIME", date_format:"year-monthnum-daynum"}});
-    </script>
-
-        </nav>
+            <nav>
+                <a href="/">Alkhayat Renraku24</a>
+                <a href="/channel/" style="color: #ff0000;">Channels</a>
+                <a href="/goto/" style="color: #00ff00;">Go to...</a>
+                <a href="/rss/" style="color: #ffe000;">Today's Info</a>
+                <a href="/database/" style="color: #00c0ff;">Database</a>
+                <a href="https://fares-alkhayat.github.io/super-quiz/">Super Quiz</a>
+                {% if user.is_authenticated%}
+                    <a href="/dashboard">Profile</a>
+                    <a href="" onclick="alert('申し訳ございません。ただいま日本語版は公開のがありません。完了と公開について報告までお待ちください。Apologies for the inconvenience, but the Japanese translation has not been released yet. Please check back when it will be completed and published.')">日本語</a>
+                    <form action="/auth/logout/" method="post">
+                        {% csrf_token %}
+                        <button>Logout</button>
+                    </form>
+    
+                {% else %}
+                    <a href="/auth/login">Login</a>
+                    <a href="/signup">Signup</a>
+                {% endif %}
+    
+                <a href="https://github.com/fares-alkhayat/alkhayat-renraku24">v0.0.0</a>
+    
+                    <a href="https://time.is/UTC" id="time_is_link" rel="nofollow" style="font-size:16px">Time in UTC:</a>
+        <span id="UTC_za00" style="font-size:16px"></span>
+        <script src="//widget.time.is/en.js"></script>
+        <script>
+        time_is_widget.init({UTC_za00:{template:"DATE TIME", date_format:"year-monthnum-daynum"}});
+        </script>
+    
+            </nav>
+                
+            <span class="channels">Channel
+                <a href="/channel/1">1</a>
+                <a href="/channel/2">2</a>
+                <a href="/channel/3">3</a>
+                <a href="/channel/4">4</a>
+                <a href="/channel/5">5</a>
+                <a href="/channel/6">6</a>
+                <a href="/channel/7">7</a>
+                <a href="/channel/8">8</a>
+                <a href="/channel/9">9</a>
+                <a href="/channel/10">10</a>
+                <a href="/channel/11">11</a>
+                <a href="/channel/12">12</a>
+                <a href="/channel/13">13</a>
+                <a href="/channel/14">14</a>
+                <a href="/channel/15">15</a>
+                <a href="/channel/16">16</a>
+                <a href="/channel/">All</a>
+            </span>
             
-        <span class="channels">Channel
-            <a href="/channel/1">1</a>
-            <a href="/channel/2">2</a>
-            <a href="/channel/3">3</a>
-            <a href="/channel/4">4</a>
-            <a href="/channel/5">5</a>
-            <a href="/channel/6">6</a>
-            <a href="/channel/7">7</a>
-            <a href="/channel/8">8</a>
-            <a href="/channel/9">9</a>
-            <a href="/channel/10">10</a>
-            <a href="/channel/11">11</a>
-            <a href="/channel/12">12</a>
-            <a href="/channel/13">13</a>
-            <a href="/channel/14">14</a>
-            <a href="/channel/15">15</a>
-            <a href="/channel/16">16</a>
-            <a href="/channel/">All</a>
-        </span>
-        
+        </div>
         <main>
             {% block content %}{% endblock %}
         </main>

@@ -5,9 +5,22 @@ html {
     color: white;
 }
 
-nav{
+#navbar {
+    background-color: black;
+  position: sticky; /* Set the navbar to fixed position */
+  top: 0; /* Position the navbar at the top of the page */
+}
+
+nav {
     display: flex;
     gap:20px;
+  background-color: black;
+  width: 100%; /* Full width */
+}
+
+nav a:hover {
+  background: black;
+  color: white;
 }
 
 .channels {
