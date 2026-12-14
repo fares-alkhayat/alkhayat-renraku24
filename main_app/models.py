@@ -1,0 +1,84 @@
+from django.db import models
+
+# Create your models here.
+from django.contrib.auth.models import AbstractUser
+
+# # Create your models here.
+# class CustomUser(AbstractUser):
+#     class Roles(models.TextChoices):
+#         ADMIN = "Admin", "Admin"
+#         MODERATOR = "Moderator", "Moderator"
+#         USER = "User", "User"
+
+
+#     role = models.CharField(max_length=20, choices=Roles.choices, default=Roles.USER)
+
+import uuid
+from django.db import models
+from django.core.validators import MaxValueValidator, MinValueValidator
+
+# Create your models here.
+
+class Channel(models.Model):
+    channel_uuid = models.UUIDField(primary_key=False, default=uuid.uuid7, editable=False)
+    channel_name = models.CharField(null=False)
+    channel_description = models.CharField(null=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self) -> None:
+        return f'Channel {self.id}: {self.channel_name}'
+    
+class Subchannel(models.Model):
+    subchannel_uuid = models.UUIDField(primary_key=False, default=uuid.uuid7, editable=False)
+    subchannel_name = models.CharField(null=False)
+    subchannel_description = models.CharField(null=False)
+    channel_id = models.ForeignKey(Channel, on_delete=models.SET_NULL, related_name='subchannel_contents', null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self) -> None:
+        return f'{self.channel_id} - Subchannel {self.id}: {self.subchannel_name}'
+    
+class Topic(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False)
+    topic_name = models.CharField(null=False)
+    topic_description = models.CharField(null=False)
+    subchannel_id = models.ForeignKey(Subchannel, on_delete=models.SET_NULL, related_name='topic_contents', null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self) -> None:
+        return f'{self.topic_name}'
+    
+class Discussion(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False)
+    discussion_name = models.CharField(null=False, default='')    
+    discussion_message = models.CharField(null=False)
+    topic_id = models.ForeignKey(Topic, on_delete=models.SET_NULL, related_name='discussion_contents', null=True)
+    # upvote_count =
+    # downvote_count =
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self) -> None:
+        return f'{self.discussion_name}'
+    
+class Message(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False)
+    message_text = models.CharField(null=False)
+    discussion_id = models.ForeignKey(Discussion, on_delete=models.SET_NULL, related_name='message_of_discussion', null=True)
+    # upvote_count =
+    # downvote_count =
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self) -> None:
+        return f'{self.message_text}'
+
+class Meta:
+    db_table='channels'
+    db_table='subchannels'
+    db_table='topics'
+    db_table='discussions'
+    db_table='messages'

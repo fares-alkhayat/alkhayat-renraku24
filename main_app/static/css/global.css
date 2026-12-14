@@ -1,0 +1,39 @@
+html {
+    font-family: "Noto Sans Mono", "Noto Sans JP", monospace, sans-serif;
+    text-decoration: none;
+    background-color: black;
+    color: white;
+}
+
+nav{
+    display: flex;
+    gap:20px;
+}
+
+.channels {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color:white
+}
+
+
+.noto-sans-mono-uniquifier {
+  font-family: "Noto Sans Mono", monospace;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+}
+
+
+.noto-sans-jp {
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
