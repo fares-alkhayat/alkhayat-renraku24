@@ -37,7 +37,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'main_app'
+    'main_app',
+    'django_countries'
 ]
 
 MIDDLEWARE = [
@@ -133,6 +134,12 @@ USE_I18N = True
 
 USE_TZ = True
 
+COUNTRIES_OVERRIDE = {
+    'IL': None,
+    'IR': None,
+    'KP': None,
+}
+
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
@@ -155,4 +162,4 @@ LOGIN_REDIRECT_URL = '/dashboard'
 LOGOUT_REDIRECT_URL = '/'
 
 
-# AUTH_USER_MODEL = "main_app.CustomUser"
+AUTH_USER_MODEL = "main_app.CustomUser"

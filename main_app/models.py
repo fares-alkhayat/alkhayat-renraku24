@@ -1,14 +1,19 @@
 from django.db import models
-
+from django_countries.fields import CountryField
+from zoneinfo import ZoneInfo
+import pytz
+from timezone_field import TimeZoneField
 # Create your models here.
 from django.contrib.auth.models import AbstractUser
 
-# # Create your models here.
-# class CustomUser(AbstractUser):
-#     class Roles(models.TextChoices):
-#         ADMIN = "Admin", "Admin"
-#         MODERATOR = "Moderator", "Moderator"
-#         USER = "User", "User"
+# Create your models here.
+class CustomUser(AbstractUser):
+     country = CountryField()
+     timezone = TimeZoneField(choices_display="WITH_GMT_OFFSET")
+     class Roles(models.TextChoices):
+         ADMIN = "Admin", "Admin"
+         MODERATOR = "Moderator", "Moderator"
+         USER = "User", "User"
 
 
 #     role = models.CharField(max_length=20, choices=Roles.choices, default=Roles.USER)
