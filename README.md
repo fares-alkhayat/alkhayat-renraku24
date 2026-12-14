@@ -168,3 +168,7 @@ Widget | Category | Source | Language |
 ----------------- | -------- | ------ | -------- |
 Currencies/Stocks | Finance | TradingView | English |
 Weather in Tokyo | Weather | sitecreation.co.jp | Japanese |
+
+## Community Covenant
+
+All administrators, moderators, users and guests in Renraku24 and GitHub contributors and all those involved in this project are subject to all terms of the Contributor Covenant, which is attached and pushed in this repository.
