@@ -53,6 +53,8 @@ To make an account, the following data is required:
 
     d. Channels 17 to 32 represent channels that support languages for many audiences from countries around the world, allowing them to gather and communicate with each other seamlessly without having the need to struggle due to a language barrier. A user may submit topics, discussions and messages based on the respective language prescribed in a channel. ATTENTION: Because the developer, Fares Alkhayat, does not speak other than English and Japanese, it is deemed necessary that announcements and notifications in language-specific channels shall be transmitted using machine translation.
 
+    PLEASE READ THIS, IF YOU ARE FROM ANY COUNTRY FROM THE EUROPEAN UNION (EU) OR ANY NON-MEMBER COUNTRY THAT HAS APPLIED TO THE EUROPEAN UNION: If your language is not listed anywhere or you do not utilise any of the specified language as provided in channels from 17 to 23, please use channel 24 for any communications for any languages based on EU countries or non-member EU applicant territories.
+
 7. The user can also use the navbar to navigate to channels 1 to 16 at the click of a mouse using the navbar. To view all channels including other languages, the user needs to redirect using the "Channels" button.
 
 8. Discussions and messages can be reacted by sentiment by simply upvoting or downvoting them.
@@ -148,7 +150,7 @@ Channel Numbers | Supported Language |
 21 | Dutch (Nederlands) |
 22 | Portuguese (Português) |
 23 | Nordic Languages: Swedish, Norwegian, Danish, Faroese, Icelandic, Finnish and Estonian (Svenska/Norsk/Dansk/Føroyskt/íslenska/Suomi/Eesti) |
-24 | EU and EU applicant languages other than specified |
+24 | European Union (EU) member and applicant country languages other than specified |
 25 | Arabic (العربية) |
 26 | Korean (한국어) |
 27 | Traditional Chinese (繁體中文) |
@@ -160,7 +162,7 @@ Channel Numbers | Supported Language |
 
 ## News Sources
 
-Due to copyright law and regulations regarding the use of RSS feeds among Japanese and international news agencies, Renraku24 shall not use any RSS files or feeds on its website. Apologies for the inconvenience. Instead, for safe interaction and influence, Japanese and international news agencies shall be used in a permissible manner within this site simply by linking them to their respective sites. This way, users can immediately enter news sites and explore Japan and the world on their own without having to rely on Renraku24.
+Due to copyright law and regulations regarding the use of RSS feeds among Japanese and international news agencies, Renraku24 shall not use any RSS files or feeds on its website. Apologies for the inconvenience. Instead, for safe interaction and influence, Japanese and international news agencies shall be used in a permissible manner within this site simply by linking them to their respective sites. This is also applicable to redirecting to RSS retrieval sites, given that users in Renraku24 are warned to only use these RSS feeds for personal use only. This way, users can immediately enter news sites and explore Japan and the world on their own without having to rely on Renraku24.
 
 Widget | Category | Source | Language |
 ----------------- | -------- | ------ | -------- |
