@@ -1,4 +1,12 @@
 {% extends 'base.html' %}
 {% block content %}
-    <h1>Welcome {{ user.username }}!</h1>
+    <h1>Profile: {{ user.username }}</h1>
+    <!-- <p>About: {{ user.about }} -->
+     <p>User ID: {{ user.user_id }}</p>
+     <p>Date of Birth: {{ user.date_of_birth | date:'Y-m-d' }}<p>
+     <p>Date Joined: {{ user.date_joined | date:'Y-m-d H:i:s O'}}<p>
+     <p>Country: {{ user.country }}<p>
+     <p>Language: {{ user.language }}<p>
+     <p>Timezone: {{ user.timezone }}<p>
+
 {% endblock %}

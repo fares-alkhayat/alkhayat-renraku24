@@ -2,6 +2,7 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
+from .models import Channel, Subchannel, Topic, Discussion, Message
 
 
 def home(request):
@@ -27,3 +28,23 @@ def signup(request):
 @login_required
 def dashboard(request):
     return render(request, 'dashboard.html')
+
+def channels(request):
+    channels = Channel.objects.all()
+    return render(request, 'channels.html',{'channels': channels})
+
+def subchannels(request, id):
+    channel = Channel.objects.get(id=id)
+    subchannels = Subchannel.objects.filter(channel_id=channel.id)
+    return render(request, 'subchannels.html',{'channels': channels, 'subchannels': subchannels})
+
+def topics(request, id):
+    subchannel = Subchannel.objects.get(id=id)
+    topics = Topic.objects.filter(subchannel_id=subchannel.id)
+    return render(request, 'topics.html',{'subchannels': subchannels, 'topics': topics})
+
+def discussions(request, id):
+    return render(request, 'discussions.html')
+
+def messages(request, id):
+    return render(request, 'messages.html')

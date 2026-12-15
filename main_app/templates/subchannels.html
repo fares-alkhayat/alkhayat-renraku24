@@ -1,4 +1,13 @@
 {% extends 'base.html' %}
 {% block content %}
-    <h1>Welcome {{ user.username }}!</h1>
-{% endblock %}
+    <h1>Channel {{channel.id}}: {{channel.channel_name}}</h1>
+    
+    {% for one_subchannel in subchannels %}
+    <h2>Subchannel {{one_subchannel.id}}: {{one_subchannel.subchannel_name}}</h2>
+    <p>{{one_subchannel.subchannel_description}}</p>
+    <a href="/subchannel/{{one_subchannel.id}}">Open Subchannel</a>
+
+    <fieldset>
+
+    {% endfor %}
+        {% endblock %}
