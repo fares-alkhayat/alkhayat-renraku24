@@ -10,6 +10,17 @@ urlpatterns = [
     path('channel/<int:id>/', views.subchannels),
     path('subchannel/<int:id>/', views.topics),
     path('topic/<uuid:id>/', views.discussions),
-    path('discussion/<uuid:id>/', views.messages)
+    path('discussion/<uuid:id>/', views.messages),
+    path('topic/create/', views.create_topic),
+    path('topic/<uuid:id>/edit/', views.edit_topic),
+    path('topic/<uuid:id>/delete/', views.delete_topic),
+    path('discussion/create/', views.create_discussion),
+    path('discussion/<uuid:id>/edit/', views.edit_discussion),
+    path('discussion/<uuid:id>/delete/', views.delete_discussion),
+    path('message/create/', views.create_message),
+    path('message/<uuid:id>/edit/', views.edit_message),
+    path('message/<uuid:id>/delete/', views.delete_message),
+
+
 
 ]

@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
 from .models import Channel, Subchannel, Topic, Discussion, Message
+from .forms import TopicForm, DiscussionForm, MessageForm
 
 
 def home(request):
@@ -52,3 +53,81 @@ def messages(request, id):
     discussion = Discussion.objects.get(id=id)
     messages = Message.objects.filter(discussion_id=discussion.id)
     return render(request, 'messages.html',{'discussions': discussions, 'messages': messages})
+
+def create_topic(request):
+    if request.method == 'POST':
+        form = TopicForm(request.POST)
+        if form.is_valid():
+            topic = form.save()
+            return redirect('/subchannel/<int:id>')
+
+    form = TopicForm()
+    return render(request,'topic_form.html',{'form':form})
+
+def create_discussion(request):
+    if request.method == 'POST':
+        form = DiscussionForm(request.POST)
+        if form.is_valid():
+            discussion = form.save()
+            return redirect('/topic/<uuid:id>')
+
+    form = DiscussionForm()
+    return render(request,'discussion_form.html',{'form': form})
+
+def create_message(request):
+    if request.method == 'POST':
+        form = MessageForm(request.POST)
+        if form.is_valid():
+            message = form.save()
+            return redirect('/discussion/<uuid:id>')
+
+    form = MessageForm()
+    return render(request,'message_form.html',{'form':form})
+
+def edit_topic(request, id):
+    topic = Topic.objects.get(id=id)
+    if request.method == 'POST':
+        form = TopicForm(request.POST, instance=topic)
+        if form.is_valid():
+            topic = form.save()
+            return redirect('/subchannel/<int:id>')
+
+    form = TopicForm(instance=topic)
+    return render(request,'topic_form.html',{'form':form})
+
+def edit_discussion(request, id):
+    discussion = Discussion.objects.get(id=id)
+    if request.method == 'POST':
+        form = DiscussionForm(request.POST, instance=discussion)
+        if form.is_valid():
+            discussion = form.save()
+            return redirect('/subchannel/<int:id>')
+
+    form = DiscussionForm(instance=discussion)
+    return render(request,'discussion_form.html',{'form':form})
+
+def edit_message(request, id):
+    message = Message.objects.get(id=id)
+    if request.method == 'POST':
+        form = MessageForm(request.POST, instance=message)
+        if form.is_valid():
+            message = form.save()
+            return redirect('/subchannel/<int:id>')
+
+    form = MessageForm(instance=message)
+    return render(request,'message_form.html',{'form':form})
+
+def delete_topic(request, id):
+    topic = Topic.objects.get(id=id)
+    topic.delete()
+    return redirect('/subchannel/<int:id>')
+
+def delete_discussion(request, id):
+    discussion = Discussion.objects.get(id=id)
+    discussion.delete()
+    return redirect('/topic/<uuid:id>')
+
+def delete_message(request, id):
+    message = Message.objects.get(id=id)
+    message.delete()
+    return redirect('/discussion/<uuid:id>')
