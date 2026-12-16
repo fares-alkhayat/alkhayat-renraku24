@@ -44,7 +44,11 @@ def topics(request, id):
     return render(request, 'topics.html',{'subchannels': subchannels, 'topics': topics})
 
 def discussions(request, id):
-    return render(request, 'discussions.html')
+    topic = Topic.objects.get(id=id)
+    discussions = Discussion.objects.filter(topic_id=topic.id)
+    return render(request, 'discussions.html',{'topics': topics, 'discussions': discussions})
 
 def messages(request, id):
-    return render(request, 'messages.html')
+    discussion = Discussion.objects.get(id=id)
+    messages = Message.objects.filter(discussion_id=discussion.id)
+    return render(request, 'messages.html',{'discussions': discussions, 'messages': messages})

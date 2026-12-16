@@ -216,7 +216,7 @@ languages = [
 
 # Create your models here.
 class CustomUser(AbstractUser):
-     user_id = models.UUIDField(primary_key=False, default=uuid.uuid7, editable=False)
+     user_uuid = models.UUIDField(default=uuid.uuid7, null=False)
      country = CountryField()
      date_of_birth = models.DateField(default=date.today)
      language = models.CharField(choices=languages, default='English')
@@ -239,6 +239,7 @@ class Channel(models.Model):
     channel_uuid = models.UUIDField(primary_key=False, default=uuid.uuid7, editable=False)
     channel_name = models.CharField(null=False)
     channel_description = models.CharField(null=False)
+    created_by = models.ForeignKey(CustomUser, on_delete=models.SET_NULL, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -250,6 +251,7 @@ class Subchannel(models.Model):
     subchannel_name = models.CharField(null=False)
     subchannel_description = models.CharField(null=False)
     channel_id = models.ForeignKey(Channel, on_delete=models.SET_NULL, related_name='subchannel_contents', null=True)
+    created_by = models.ForeignKey(CustomUser, on_delete=models.SET_NULL, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -261,6 +263,7 @@ class Topic(models.Model):
     topic_name = models.CharField(null=False)
     topic_description = models.CharField(null=False)
     subchannel_id = models.ForeignKey(Subchannel, on_delete=models.SET_NULL, related_name='topic_contents', null=True)
+    created_by = models.ForeignKey(CustomUser, on_delete=models.SET_NULL, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -274,6 +277,7 @@ class Discussion(models.Model):
     topic_id = models.ForeignKey(Topic, on_delete=models.SET_NULL, related_name='discussion_contents', null=True)
     # upvote_count =
     # downvote_count =
+    created_by = models.ForeignKey(CustomUser, on_delete=models.SET_NULL, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -286,6 +290,7 @@ class Message(models.Model):
     discussion_id = models.ForeignKey(Discussion, on_delete=models.SET_NULL, related_name='message_of_discussion', null=True)
     # upvote_count =
     # downvote_count =
+    created_by = models.ForeignKey(CustomUser, on_delete=models.SET_NULL, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

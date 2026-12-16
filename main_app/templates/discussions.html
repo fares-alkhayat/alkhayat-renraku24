@@ -1,4 +1,16 @@
 {% extends 'base.html' %}
 {% block content %}
-    <h1>Welcome {{ user.username }}!</h1>
+
+    <fieldset>
+
+    {% for one_discussion in discussions %}
+    <h2>{{one_discussion.discussion_name}}</h2>
+    <p>{{one_discussion.discussion_message}}</p>
+    <p>Created by {{one_discussion.created_by_id}} on {{one_discussion.created_at | date:'Y-m-d H:i:s O'}}</p>
+    <p>ID: {{one_discussion.id}}</p>
+    <p>{{one_discussion.discussion_description}}</p>
+    <a href="/discussion/{{one_discussion.id}}/">Open Discussion</a>
+
+    </fieldset>
+    {% endfor %}
 {% endblock %}

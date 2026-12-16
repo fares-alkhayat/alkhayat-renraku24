@@ -3,11 +3,10 @@
     <h1>Channels in the Renraku24</h1>
     
     {% for one_channel in channels %}
+    <fieldset>
     <h2>Channel {{one_channel.id}}: {{one_channel.channel_name}}</h2>
     <p>{{one_channel.channel_description}}</p>
     <a href="{{one_channel.id}}">Open Channel</a>
-    <fieldset>
-
     </fieldset>
     {% endfor %}
 {% endblock %}

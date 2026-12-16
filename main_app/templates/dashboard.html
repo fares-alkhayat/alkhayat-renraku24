@@ -2,7 +2,7 @@
 {% block content %}
     <h1>Profile: {{ user.username }}</h1>
     <!-- <p>About: {{ user.about }} -->
-     <p>User ID: {{ user.user_id }}</p>
+     <p>User ID: {{ user.user_uuid }}</p>
      <p>Date of Birth: {{ user.date_of_birth | date:'Y-m-d' }}<p>
      <p>Date Joined: {{ user.date_joined | date:'Y-m-d H:i:s O'}}<p>
      <p>Country: {{ user.country }}<p>
