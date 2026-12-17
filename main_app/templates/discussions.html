@@ -1,6 +1,8 @@
 {% extends 'base.html' %}
 {% block content %}
 
+    <a href="/discussion/create/">Create Discussion</a>
+
     <fieldset>
 
     {% for one_discussion in discussions %}
@@ -10,6 +12,9 @@
     <p>ID: {{one_discussion.id}}</p>
     <p>{{one_discussion.discussion_description}}</p>
     <a href="/discussion/{{one_discussion.id}}/">Open Discussion</a>
+    <a href="/discussion/{{one_discussion.id}}/edit">Edit Discussion</a>
+    <a href="/discussion/{{one_discussion.id}}/delete">Delete Discussion</a>
+
 
     </fieldset>
     {% endfor %}

@@ -3,6 +3,8 @@
     <!-- <h2>Channel {{channel.id}} | Subchannel {{subchannel.id}}
     <h1>Subchannel {{subchannel.id}}: {{subchannel.subchannel_name}}</h1> -->
     
+        <a href="/message/create/">Create Message</a>
+
     <fieldset>
 
     {% for one_message in messages %}
@@ -10,6 +12,9 @@
     <p>Created by {{one_message.created_by_id}} on {{one_message.created_at | date:'Y-m-d H:i:s O'}}</p>
     <p>ID: {{one_message.id}}</p>
     <p>{{one_message.message_description}}</p>
+
+    <a href="/message/{{one_message.id}}/edit">Edit Message</a>
+    <a href="/message/{{one_message.id}}/delete">Delete Message</a>
 
     </fieldset>
     {% endfor %}

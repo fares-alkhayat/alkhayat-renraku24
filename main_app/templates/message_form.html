@@ -1,21 +1,13 @@
 {% extends "base.html" %}
 
 {% block content %}
-    {% if form.instance.id %}
-    <h1>Edit Message</h1>
-    {% else %}
-    <h1>Create Message</h1>
-    {% endif %}
+    <h1>Create/Edit Message</h1>
 
     <form method='post'>
         {% csrf_token %}
         {{form}}
 
-        {% if form.instance.id %}
-            <button>Edit Message</button>
-        {% else %}
-            <button>Create Message</button>
-        {% endif %}
+            <button>Submit Message/Changes</button>
     </form>
     
 {% endblock content %}

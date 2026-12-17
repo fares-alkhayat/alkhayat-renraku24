@@ -3,16 +3,21 @@
     <!-- <h2>Channel {{channel.id}} | Subchannel {{subchannel.id}}
     <h1>Subchannel {{subchannel.id}}: {{subchannel.subchannel_name}}</h1> -->
     
+    <a href="/topic/create/">Create Topic</a>
+
     <fieldset>
 
     {% for one_topic in topics %}
     <h2>{{one_topic.topic_name}}</h2>
-    <p>Created by {{one_topic.created_by_id}} on {{one_topic.created_at | date:'Y-m-d H:i:s O'}}</p>
+    <p>Created by {{one_topic.created_by_id}} on {{one_topic.created_at | date:'Y-m-d H:i:s O'}} | Updated on {{one_topic.updated_at | date:'Y-m-d H:i:s O'}}</p>
     <p>ID: {{one_topic.id}}</p>
     <p>{{one_topic.topic_description}}</p>
     <a href="/topic/{{one_topic.id}}/">Open Topic</a>
+    <a href="/topic/{{one_topic.id}}/edit">Edit Topic</a>
+    <a href="/topic/{{one_topic.id}}/delete">Delete Topic</a>
 
     </fieldset>
+
     {% endfor %}
 
 {% endblock %}

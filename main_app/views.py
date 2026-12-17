@@ -59,7 +59,7 @@ def create_topic(request):
         form = TopicForm(request.POST)
         if form.is_valid():
             topic = form.save()
-            return redirect('/subchannel/<int:id>')
+            return redirect('/subchannel/<int:id>/')
 
     form = TopicForm()
     return render(request,'topic_form.html',{'form':form})
