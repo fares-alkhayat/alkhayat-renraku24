@@ -14,12 +14,15 @@ urlpatterns = [
     path('topic/create/', views.create_topic),
     path('topic/<uuid:id>/edit/', views.edit_topic),
     path('topic/<uuid:id>/delete/', views.delete_topic),
+    path('topic/<uuid:id>/delete/yes', views.delete_topic_confirm),
     path('discussion/create/', views.create_discussion),
     path('discussion/<uuid:id>/edit/', views.edit_discussion),
     path('discussion/<uuid:id>/delete/', views.delete_discussion),
+    path('discussion/<uuid:id>/delete/yes', views.delete_discussion_confirm),
     path('message/create/', views.create_message),
     path('message/<uuid:id>/edit/', views.edit_message),
     path('message/<uuid:id>/delete/', views.delete_message),
+    path('message/<uuid:id>/delete/yes', views.delete_message_confirm),
 
 
 

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Delete Topic</h1>
+
+    <form method='post'>
+        {% csrf_token %}
+    <p>Are you sure you want to delete this topic?</p>
+
+    <p>Topic: {{topic.topic_name}}</p>
+    <p>Topic ID: {{topic.id}}</p>
+
+    <a href="/topic/{{topic.id}}/delete/yes">Yes</a>
+    <a href="/subchannel/{{subchannel.id}}">No</a>
+    </form>
+    
+{% endblock content %}

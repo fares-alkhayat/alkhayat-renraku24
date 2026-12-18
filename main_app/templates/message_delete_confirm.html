@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Delete Discussion</h1>
+
+    <form method='post'>
+        {% csrf_token %}
+    <p>Are you sure you want to delete this message?</p>
+
+    <p>Message: {{message.message_text}}</p>
+    <p>Message ID: {{discussion.id}}</p>
+
+    <a href="/message/{{message.id}}/delete/yes">Yes</a>
+    <a href="/discussion/{{discussion.id}}">No</a>
+    </form>
+    
+{% endblock content %}

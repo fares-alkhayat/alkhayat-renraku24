@@ -119,15 +119,27 @@ def edit_message(request, id):
 
 def delete_topic(request, id):
     topic = Topic.objects.get(id=id)
+    return render(request,'topic_delete_confirm.html',{'topic': topic})
+
+def delete_topic_confirm(request, id):
+    topic = Topic.objects.get(id=id)
     topic.delete()
     return redirect('/subchannel/<int:id>')
 
 def delete_discussion(request, id):
     discussion = Discussion.objects.get(id=id)
+    return render(request,'discussion_delete_confirm.html',{'discussion': discussion})
+
+def delete_discussion_confirm(request, id):
+    discussion = Discussion.objects.get(id=id)
     discussion.delete()
     return redirect('/topic/<uuid:id>')
 
 def delete_message(request, id):
+    message = Message.objects.get(id=id)
+    return render(request,'message_delete_confirm.html',{'message': message})
+
+def delete_message_confirm(request, id):
     message = Message.objects.get(id=id)
     message.delete()
     return redirect('/discussion/<uuid:id>')
