@@ -20,6 +20,7 @@ nav {
 
 nav a:hover {
   background: black;
+  text-decoration: none;
   color: white;
 }
 
@@ -27,13 +28,7 @@ nav a:hover {
 {
     color: white;
     text-decoration: none;
-    display: flex;
     gap: 20px;
-}
-
-nav a {
-    text-decoration: none;
-    color:white
 }
 
 
