@@ -38,8 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'main_app',
-    'django_countries'
-]
+    'django_countries',]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

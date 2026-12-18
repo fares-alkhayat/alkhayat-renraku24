@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
 from .models import Channel, Subchannel, Topic, Discussion, Message
-from .forms import TopicForm, DiscussionForm, MessageForm
+from .forms import TopicForm, DiscussionForm, MessageForm, RegistForm
 
 
 def home(request):
@@ -15,13 +15,13 @@ def signup(request):
         return redirect('/dashboard')
 
     if request.method == 'POST':
-        form = UserCreationForm(request.POST)
+        form = RegistForm(request.POST)
         if form.is_valid():
             user = form.save()
             login(request, user)
             return redirect('/dashboard')
     else:
-        form = UserCreationForm()
+        form = RegistForm()
 
     return render(request, 'registration/signup.html', {'form': form})
 

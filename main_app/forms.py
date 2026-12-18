@@ -1,6 +1,11 @@
-from .models import Topic, Discussion, Message
+from .models import Topic, Discussion, Message, CustomUser
 from django import forms
 
+class RegistForm(forms.ModelForm):
+    class Meta:
+        model=CustomUser
+        fields=['username','first_name','last_name','email','gender','date_of_birth','country','language','timezone']
+        
 class TopicForm(forms.ModelForm):
     class Meta:
         model=Topic

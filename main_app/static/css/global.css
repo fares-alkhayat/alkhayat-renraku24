@@ -23,7 +23,8 @@ nav a:hover {
   color: white;
 }
 
-.channels {
+.channels a:hover, a:visited, a:link, a:active
+{
     color: white;
     text-decoration: none;
     display: flex;

@@ -56,6 +56,7 @@ languages = [
     ('ar', 'Arabic'),
     ('ko', 'Korean'),
     ('zh', 'Chinese'),
+    ('yue', 'Cantonese'),
     ('id', 'Indonesian'),
     ('ms', 'Malay'),
     ('vi', 'Vietnamese'),
@@ -78,7 +79,6 @@ class CustomUser(AbstractUser):
          ADMIN = "Admin", "Admin"
          MODERATOR = "Moderator", "Moderator"
          USER = "User", "User"
-
 
 #     role = models.CharField(max_length=20, choices=Roles.choices, default=Roles.USER)
 
