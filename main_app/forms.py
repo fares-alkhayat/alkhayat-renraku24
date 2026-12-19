@@ -4,7 +4,7 @@ from django import forms
 class RegistForm(forms.ModelForm):
     class Meta:
         model=CustomUser
-        fields=['username','first_name','last_name','email','gender','date_of_birth','country','language','timezone']
+        fields=['username','first_name','last_name','email','about','gender','date_of_birth','country','language','timezone']
         
 class TopicForm(forms.ModelForm):
     class Meta:

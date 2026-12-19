@@ -28,9 +28,11 @@ To make an account, the following data is required:
 4. About section
 5. Gender
 6. Date of birth (abiding minimum age of social networking age in your country OR 13 years old if a law is not applicable)
-7. Country of origin
+7. Country of origin or residence
 8. Primary language (the language you use most to communicate with others, not to be confused with native language)
 9. Timezone
+
+It is imperative that all provided information by the user must be completely true and accurate. False information or impersonation could lead the user to be banned from Renraku24 servers.
 
 ## User Stories
 
@@ -109,10 +111,10 @@ Table | Meaning | Description |
 ----- | ------- | ----------- |
 `auth_user` | Users | A fundamental table consisting of all users and information of users present in the Renraku24 server. Each user shall be identified using a `uuid` as its primary key. |
 `main_app_channel` | Channels | A table consisting of all channels in the server. Channels (and subchannels) shall not use a `uuid` except for reference and debugging purposes, instead they shall use a sequential number, `serial` (otherwise known as a sequential `int`) to identify channel and subchannel numbers. |
-`main_app_subchannel` | Subchannels | A table consisting of all subchannels present for each server. As mentioned, subchannels shall use `serial` for numbering. Furthermore, subchannels shall be under relations to their own respective channels using `channel_id_id` as its relational point.
-`main_app_topic` | Topics | |
-`main_app_discussion` | Discussions | |
-`main_app_message` | Messages | |
+`main_app_subchannel` | Subchannels | A table consisting of all subchannels present in the server. As mentioned, subchannels shall use `serial` for numbering. Furthermore, subchannels shall be under relations to their own respective channels using `channel_id_id` as its relational point. |
+`main_app_topic` | Topics | A table consisting of all registered topics in the server. For topics and below it, all items shall be numbered with a `uuid` instead of a `serial` integer for a primary key. Topics shall be related to respective subchannels using `subchannel_id_id`. |
+`main_app_discussion` | Discussions | A table consisting of all registered discussions in the server. Discussions shall be related to respective topics using `topic_id_id`, where both `uuid` numbers shall be related to each other. |
+`main_app_message` | Messages | A table consisting of all registered messages in the server. Discussions shall be related to respective topics using `discussion_id_id`, where both `uuid` numbers shall be related to each other. |
 
 ## Comparison between Renraku and Renraku24
 
@@ -155,7 +157,7 @@ Channel Numbers | Channel |
 15 | Miscellaneous |
 16 | Renraku24 Contact and Information |
 
-This website and its database are using the global UTF-8 encoding. All languages (as specified under the following channels) should be entirely supported.
+This website and its database are using the global UTF-8 encoding. All languages should be entirely supported.
 
 Channel Numbers | Supported Language |
 --------------- | ------------------ |
