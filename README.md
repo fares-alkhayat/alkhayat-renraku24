@@ -4,8 +4,6 @@
 
 Japanese: テキスト通話・通信サービス　「アルカヤット　れんらく２４」
 
-## Specifications
-
 ## Overview
 
 Welcome to Alkhayat Renraku24!
@@ -20,16 +18,19 @@ ATTENTION: Registration of a user is required to send, edit and delete messages.
 
 To register, a user needs to be as of the minimum age of utilising SNS in your country. If your country does not impose a minimum age, then the base requirement of registration to Alkhayat Renraku24 is at least 13 years old by default. Please consult the laws, regulations and the government of your country before registering.
 
+If a child, therefore, a user who has not reached the age of 13 years old, were to register into the server, the administrations have every right by law of any applicable country and the benefit to keep children safe from any perceived cyberthreat to ban the user immediately.
+
 To make an account, the following data is required:
 
 1. Username and real name
 2. Email address
 3. Password
 4. About section
-5. Date of birth (abiding minimum age of social networking age in your country OR 13 years old if a law is not applicable)
-6. Country of origin
-7. Primary language (the language you use most to communicate with others, not to be confused with native language)
-8. Timezone
+5. Gender
+6. Date of birth (abiding minimum age of social networking age in your country OR 13 years old if a law is not applicable)
+7. Country of origin
+8. Primary language (the language you use most to communicate with others, not to be confused with native language)
+9. Timezone
 
 ## User Stories
 
@@ -41,7 +42,9 @@ To make an account, the following data is required:
 
 4. The user can either navigate via entering channels or see all discussions at once.
 
-5. The messages are sorted through, in order of descending size, channels, subchannels, topics and discussions. The user can create and edit topics, discussions and messages, but the administrator of the site can assign any channel and/or subchannel to the system. The Renraku24 server shall have 32 channels, but shall have a limitless amount of subchannels (as permitted by the administrator), topics, discussions and messages that can be stored within.
+5. The messages are sorted through, in order of descending size, channels, subchannels, topics and discussions. The user can create and edit topics, discussions and messages, but the administrator of the site can assign any channel and/or subchannel to the system. The Renraku24 server shall have exactly 32 channels, but shall have a limitless amount of subchannels (as permitted by the administrator), topics, discussions and messages that can be stored within.
+
+    Therefore, a user cannot create channels and subchannels and such abilities are limited to administrators of the server. Furthermore, for security reasons, a channel and subchannel creation form will not be created on the website. Instead, administrators will have to use the Django administration panel to create and edit channels and subchannels.
 
 6. --
 
@@ -73,6 +76,8 @@ To make an account, the following data is required:
 
 15. The user can be able to contact the Renraku24 developer using Channel 16 of the server.
 
+## Specifications and Technical Information
+
 ### Technologies
 
 Technology / Version | Category | Purpose |
@@ -84,18 +89,30 @@ Django 6.1 | Web Framework | Web Integration |
 PostgreSQL 18.6 | Relational Database Management Language | Databases |
 pgAdmin 4 v9.18 | GUI for PostgreSQL | Databases |
 
-### Database Settings
+### Databases
+
+#### Settings and Basic Configurations
 
 Parameter | Value | Notes |
 --------- | ----- | ----- |
 Software | PostgreSQL 18.6 | |
 GUI | pgAdmin 4 v9.18 | |
 Database Name | alkhayat-renraku24 | |
-Database OID | 18322 | |
 Encoding | UTF8 | Unicode, all languages are supported |
 Collation | Japanese_Japan.932 | Encoding is arranged to standard values of codepage 932 (Japanese, Shift-JIS) |
 Character Set | Japanese_Japan.932 | Encoding is arranged to standard values of codepage 932 (Japanese, Shift-JIS) |
 Tables (Total) | 6 (15) | auth_user, main_app_channel, main_app_subchannel, main_app_topic, main_app_discussion, main_app,message |
+
+#### Tables
+
+Table | Meaning | Description |
+----- | ------- | ----------- |
+`auth_user` | Users | A fundamental table consisting of all users and information of users present in the Renraku24 server. Each user shall be identified using a `uuid` as its primary key. |
+`main_app_channel` | Channels | A table consisting of all channels in the server. Channels (and subchannels) shall not use a `uuid` except for reference and debugging purposes, instead they shall use a sequential number, `serial` (otherwise known as a sequential `int`) to identify channel and subchannel numbers. |
+`main_app_subchannel` | Subchannels | A table consisting of all subchannels present for each server. As mentioned, subchannels shall use `serial` for numbering. Furthermore, subchannels shall be under relations to their own respective channels using `channel_id_id` as its relational point.
+`main_app_topic` | Topics | |
+`main_app_discussion` | Discussions | |
+`main_app_message` | Messages | |
 
 ## Comparison between Renraku and Renraku24
 
@@ -107,13 +124,13 @@ Languages | EJS, JS, CSS3 | Python, HTML5, CSS3 |
 Databases | MongoDB | PostgreSQL (SQL) |
 Framework | Node.js | Django |
 Administrated Channels | 8 (4 channels + 4 misc channels) | 32 (16 channels + 16 language-specific channels) |
-ID Conventions | UUIDv7 | UUIDv7 + sequential numbering |
+ID Conventions | UUIDv7 | UUIDv7 + serial/sequential numbering |
 Password Hashing Algorithm | bcrypt | Argon2id |
 Interface Languages | English | English and Japanese (coming soon) |
 Main Channel/Message Languages | English | English and Japanese (channels 1 to 16) |
 Language-specific Channels | - | French, Spanish, German, Italian, Dutch, Portuguese, Swedish, Norwegian, Danish, Faroese, Icelandic, Finnish, Estonian, Arabic, Korean, Traditional Chinese, Simplified Chinese, Indonesian, Malay, Vietnamese, Thai and other languages originated in EU and EU applicant countries (channels 17 to 32) |
 Appearance and Styling | Dark but graphic and illustrative | Terminal-like atmosphere |
-Font | Murecho (sans-serif proportional Japanese-only font) | Noto Sans Mono / Sans JP, KR, TC, SC, Arabic, Thai (monospaced/sans-serif font) |
+Font | Murecho (sans-serif proportional Japanese-only font) | Noto Sans Mono / Sans JP, KR, TC, SC, Arabic, Thai (a combination of monospaced/sans-serif fonts supporting not only Latin, but also including Japanese, Korean, Chinese, Arabic and Thai scripts) |
 
 ### Main Channel Numbers and Supported Languages
 
@@ -138,7 +155,7 @@ Channel Numbers | Channel |
 15 | Miscellaneous |
 16 | Renraku24 Contact and Information |
 
-This website and its database are using the global UTF-8 encoding. All languages should be supported.
+This website and its database are using the global UTF-8 encoding. All languages (as specified under the following channels) should be entirely supported.
 
 Channel Numbers | Supported Language |
 --------------- | ------------------ |

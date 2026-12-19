@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block content %}
     <h1>Profile: {{ user.username }}</h1>
-    <!-- <p>About: {{ user.about }} -->
+    <p>About: {{ user.about }}
      <p>User ID: {{ user.user_uuid }}</p>
      <p>Gender: {{ user.gender }}</p>
      <p>Date of Birth: {{ user.date_of_birth | date:'Y-m-d' }}<p>

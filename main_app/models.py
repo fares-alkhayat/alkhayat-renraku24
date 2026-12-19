@@ -70,6 +70,7 @@ gender = [
 # Create your models here.
 class CustomUser(AbstractUser):
      user_uuid = models.UUIDField(default=uuid.uuid7, null=False, editable=False)
+     about = models.CharField()
      gender = models.CharField(choices=gender, null=False, default='M')
      country = CountryField()
      date_of_birth = models.DateField(default=date.today)
