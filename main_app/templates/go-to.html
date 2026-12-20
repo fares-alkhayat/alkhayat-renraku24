@@ -47,10 +47,17 @@
 
         <legend>To redirect, choose a type of item and insert its corresponding ID.</legend>
 
-        <p>Subchannel number: <input type="number" min="1"></input> <button>Redirect</button></p>
-        <p>Topic ID: <input type="text" minlength="36" maxlength="36"> <button>Redirect</button></input></p>
-        <p>Discussion ID: <input type="text" minlength="36" maxlength="36"> <button>Redirect</button></input></p>
-        <p>Message ID: <input type="text" minlength="36" maxlength="36"> <button>Redirect</button></input></p>
+        <form action="/search=subchannel">
+            <p>Subchannel number: <input name='query' type="number" min="1"></input> <button>Redirect</button></p>
+        </form>
+
+        <form action="/search=topic">
+        <p>Topic ID: <input name='query' type="text" minlength="36" maxlength="36"> <button>Redirect</button></input></p>
+        </form>
+
+        <form action="/search=discussion">
+        <p>Discussion ID: <input name='query' type="text" minlength="36" maxlength="36"> <button>Redirect</button></input></p>
+        </form>
 
     </fieldset>
 

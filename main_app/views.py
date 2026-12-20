@@ -171,3 +171,16 @@ def delete_message_confirm(request, id):
         return redirect(f'/subchannel/{message.discussion_id.id}')
     else:
         return redirect(f'/subchannel/{message.discussion_id.id}')
+
+
+def subchannel_search(request):
+    number = request.GET['query']
+    return redirect(f'/subchannel/{number}')
+
+def topic_search(request):
+    number = request.GET['query']
+    return redirect(f'/topic/{number}')
+
+def discussion_search(request):
+    number = request.GET['query']
+    return redirect(f'/discussion/{number}')

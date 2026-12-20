@@ -23,8 +23,10 @@ urlpatterns = [
     path('message/<uuid:id>/edit/', views.edit_message),
     path('message/<uuid:id>/delete/', views.delete_message),
     path('message/<uuid:id>/delete/yes', views.delete_message_confirm),
-    path('goto/', views.goto)
-
+    path('goto/', views.goto),
+    path('search=subchannel/', views.subchannel_search),
+    path('search=topic/', views.topic_search),
+    path('search=discussion/', views.discussion_search)
 
 
 ]

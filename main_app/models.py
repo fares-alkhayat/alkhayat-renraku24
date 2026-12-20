@@ -110,7 +110,7 @@ class Subchannel(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self) -> None:
-        return f'{self.channel_id} - Subchannel {self.id}: {self.subchannel_name}'
+        return f'{self.channel_id.id}.{self.id}: {self.channel_id.channel_name} / {self.subchannel_name}'
     
 class Topic(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False)
