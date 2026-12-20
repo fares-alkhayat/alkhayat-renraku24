@@ -58,7 +58,7 @@ It is imperative that all provided information by the user must be completely tr
 
     d. Channels 17 to 32 represent channels that support languages for many audiences from countries around the world, allowing them to gather and communicate with each other seamlessly without having the need to struggle due to a language barrier. A user may submit topics, discussions and messages based on the respective language prescribed in a channel. ATTENTION: Because the developer, Fares Alkhayat, does not speak other than English and Japanese, it is deemed necessary that announcements and notifications in language-specific channels shall be transmitted using machine translation.
 
-    PLEASE READ THIS, IF YOU ARE FROM ANY COUNTRY FROM THE EUROPEAN UNION (EU) OR ANY NON-MEMBER COUNTRY THAT HAS APPLIED TO THE EUROPEAN UNION: If your language is not listed anywhere or you do not utilise any of the specified language as provided in channels from 17 to 23, please use channel 24 for any communications for any languages based on EU countries or non-member EU applicant territories.
+    PLEASE READ THIS, IF YOU ARE FROM ANY COUNTRY FROM THE EUROPEAN UNION (EU): If your language is not listed anywhere or you do not utilise any of the specified language as provided in channels from 17 to 23, please use channel 24 for any communications for any languages based on EU countries.
 
 7. The user can also use the navbar to navigate to channels 1 to 16 at the click of a mouse using the navbar. To view all channels including other languages, the user needs to redirect using the "Channels" button.
 
@@ -130,7 +130,7 @@ ID Conventions | UUIDv7 | UUIDv7 + serial/sequential numbering |
 Password Hashing Algorithm | bcrypt | Argon2id |
 Interface Languages | English | English and Japanese (coming soon) |
 Main Channel/Message Languages | English | English and Japanese (channels 1 to 16) |
-Language-specific Channels | - | French, Spanish, German, Italian, Dutch, Portuguese, Swedish, Norwegian, Danish, Faroese, Icelandic, Finnish, Estonian, Arabic, Korean, Traditional Chinese, Simplified Chinese, Indonesian, Malay, Vietnamese, Thai and other languages originated in EU and EU applicant countries (channels 17 to 32) |
+Language-specific Channels | - | French, Spanish, German, Italian, Dutch, Portuguese, Swedish, Norwegian, Danish, Faroese, Icelandic, Finnish, Estonian, Arabic, Korean, Traditional Chinese, Simplified Chinese, Indonesian, Malay, Vietnamese, Thai and other languages originated in EU (channels 17 to 32) |
 Appearance and Styling | Dark but graphic and illustrative | Terminal-like atmosphere |
 Font | Murecho (sans-serif proportional Japanese-only font) | Noto Sans Mono / Sans JP, KR, TC, SC, Arabic, Thai (a combination of monospaced/sans-serif fonts supporting not only Latin, but also including Japanese, Korean, Chinese, Arabic and Thai scripts) |
 
@@ -169,7 +169,7 @@ Channel Numbers | Supported Language |
 21 | Dutch (Nederlands) |
 22 | Portuguese (Português) |
 23 | Nordic Languages: Swedish, Norwegian, Danish, Faroese, Icelandic, Finnish and Estonian (Svenska/Norsk/Dansk/Føroyskt/íslenska/Suomi/Eesti) |
-24 | European Union (EU) member and applicant country languages other than specified |
+24 | European Union (EU) member and  country languages other than specified |
 25 | Arabic (العربية) |
 26 | Korean (한국어) |
 27 | Traditional Chinese (繁體中文) |
