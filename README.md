@@ -30,7 +30,7 @@ To make an account, the following data is required:
 6. Date of birth (abiding minimum age of social networking age in your country OR 13 years old if a law is not applicable)
 7. Country of origin or residence
 8. Primary language (the language you use most to communicate with others, not to be confused with native language)
-9. Timezone
+9. Timezone (indicating the city of residence)
 
 It is imperative that all provided information by the user must be completely true and accurate. False information or impersonation could lead the user to be banned from Renraku24 servers.
 

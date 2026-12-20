@@ -9,12 +9,13 @@
 
     {% for one_message in messages %}
     <p>{{one_message.message_text}}</p>
-    <p>Created by {{one_message.created_by_id}} on {{one_message.created_at | date:'Y-m-d H:i:s O'}}</p>
+    <p>Created by {{one_message.created_by.username}} on {{one_message.created_at | date:'Y-m-d H:i:s O'}} | Updated on {{one_message.updated_at | date:'Y-m-d H:i:s O'}}</p>
     <p>ID: {{one_message.id}}</p>
     <p>{{one_message.message_description}}</p>
-
+    {% if user.id == one_message.created_by.id %}
     <a href="/message/{{one_message.id}}/edit">Edit Message</a>
     <a href="/message/{{one_message.id}}/delete">Delete Message</a>
+    {% endif %}
 
     </fieldset>
     {% endfor %}

@@ -9,12 +9,14 @@
 
     {% for one_topic in topics %}
     <h2>{{one_topic.topic_name}}</h2>
-    <p>Created by {{one_topic.created_by_id}} on {{one_topic.created_at | date:'Y-m-d H:i:s O'}} | Updated on {{one_topic.updated_at | date:'Y-m-d H:i:s O'}}</p>
+    <p>Created by {{one_topic.created_by.username}} on {{one_topic.created_at | date:'Y-m-d H:i:s O'}} | Updated on {{one_topic.updated_at | date:'Y-m-d H:i:s O'}}</p>
     <p>ID: {{one_topic.id}}</p>
     <p>{{one_topic.topic_description}}</p>
     <a href="/topic/{{one_topic.id}}/">Open Topic</a>
+    {% if user.id == one_topic.created_by.id %}
     <a href="/topic/{{one_topic.id}}/edit">Edit Topic</a>
     <a href="/topic/{{one_topic.id}}/delete">Delete Topic</a>
+    {% endif %}
 
     </fieldset>
 

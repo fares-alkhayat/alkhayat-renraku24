@@ -58,8 +58,10 @@ def create_topic(request):
     if request.method == 'POST':
         form = TopicForm(request.POST)
         if form.is_valid():
+            topic = form.save(commit = False)
+            topic.created_by = request.user
             topic = form.save()
-            return redirect('/subchannel/<int:id>/')
+            return redirect(f'/subchannel/{topic.subchannel_id.id}')
 
     form = TopicForm()
     return render(request,'topic_form.html',{'form':form})
@@ -90,7 +92,7 @@ def edit_topic(request, id):
         form = TopicForm(request.POST, instance=topic)
         if form.is_valid():
             topic = form.save()
-            return redirect('/subchannel/<int:id>')
+            return redirect(f'/subchannel/{topic.subchannel_id.id}')
 
     form = TopicForm(instance=topic)
     return render(request,'topic_form.html',{'form':form})
@@ -101,7 +103,7 @@ def edit_discussion(request, id):
         form = DiscussionForm(request.POST, instance=discussion)
         if form.is_valid():
             discussion = form.save()
-            return redirect('/subchannel/<int:id>')
+            return redirect(f'/subchannel/{discussion.id}')
 
     form = DiscussionForm(instance=discussion)
     return render(request,'discussion_form.html',{'form':form})
