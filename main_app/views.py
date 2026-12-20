@@ -73,8 +73,10 @@ def create_discussion(request):
     if request.method == 'POST':
         form = DiscussionForm(request.POST)
         if form.is_valid():
+            discussion = form.save(commit = False)
+            discussion.created_by = request.user
             discussion = form.save()
-            return redirect('/topic/<uuid:id>')
+            return redirect(f'/topic/{discussion.topic_id.id}')
 
     form = DiscussionForm()
     return render(request,'discussion_form.html',{'form': form})
@@ -83,18 +85,23 @@ def create_message(request):
     if request.method == 'POST':
         form = MessageForm(request.POST)
         if form.is_valid():
+            message = form.save(commit = False)
+            message.created_by = request.user
             message = form.save()
-            return redirect('/discussion/<uuid:id>')
+            return redirect(f'/discussion/{message.discussion_id.id}')
 
     form = MessageForm()
     return render(request,'message_form.html',{'form':form})
 
 def edit_topic(request, id):
     topic = Topic.objects.get(id=id)
-    if request.method == 'POST':
-        form = TopicForm(request.POST, instance=topic)
-        if form.is_valid():
-            topic = form.save()
+    if request.user.id == topic.created_by.id:
+        if request.method == 'POST':
+            form = TopicForm(request.POST, instance=topic)
+            if form.is_valid():
+                topic = form.save()
+            return redirect(f'/subchannel/{topic.subchannel_id.id}')
+    else:
             return redirect(f'/subchannel/{topic.subchannel_id.id}')
 
     form = TopicForm(instance=topic)
@@ -102,22 +109,29 @@ def edit_topic(request, id):
 
 def edit_discussion(request, id):
     discussion = Discussion.objects.get(id=id)
-    if request.method == 'POST':
-        form = DiscussionForm(request.POST, instance=discussion)
-        if form.is_valid():
-            discussion = form.save()
-            return redirect(f'/subchannel/{discussion.id}')
+    if request.user.id == discussion.created_by.id:
+        if request.method == 'POST':
+            form = DiscussionForm(request.POST, instance=discussion)
+            if form.is_valid():
+                discussion = form.save()
+            return redirect(f'/subchannel/{discussion.topic_id.id}')
+    else:
+        return redirect(f'/subchannel/{discussion.topic_id.id}')
+
 
     form = DiscussionForm(instance=discussion)
     return render(request,'discussion_form.html',{'form':form})
 
 def edit_message(request, id):
     message = Message.objects.get(id=id)
-    if request.method == 'POST':
-        form = MessageForm(request.POST, instance=message)
-        if form.is_valid():
-            message = form.save()
-            return redirect('/subchannel/<int:id>')
+    if request.user.id == message.created_by.id: 
+        if request.method == 'POST':
+            form = MessageForm(request.POST, instance=message)
+            if form.is_valid():
+                message = form.save()
+                return redirect(f'/subchannel/{message.discussion_id.id}')
+    else:
+        return redirect(f'/subchannel/{message.discussion_id.id}')
 
     form = MessageForm(instance=message)
     return render(request,'message_form.html',{'form':form})
@@ -128,8 +142,11 @@ def delete_topic(request, id):
 
 def delete_topic_confirm(request, id):
     topic = Topic.objects.get(id=id)
-    topic.delete()
-    return redirect('/subchannel/<int:id>')
+    if request.user.id == topic.created_by.id: 
+        topic.delete()
+        return redirect(f'/subchannel/{topic.subchannel_id.id}')
+    else:
+        return redirect(f'/subchannel/{topic.subchannel_id.id}')
 
 def delete_discussion(request, id):
     discussion = Discussion.objects.get(id=id)
@@ -137,8 +154,11 @@ def delete_discussion(request, id):
 
 def delete_discussion_confirm(request, id):
     discussion = Discussion.objects.get(id=id)
-    discussion.delete()
-    return redirect('/topic/<uuid:id>')
+    if request.user.id == discussion.created_by.id: 
+        discussion.delete()
+        return redirect(f'/subchannel/{discussion.topic_id.id}')
+    else:
+        return redirect(f'/subchannel/{discussion.topic_id.id}')
 
 def delete_message(request, id):
     message = Message.objects.get(id=id)
@@ -146,5 +166,8 @@ def delete_message(request, id):
 
 def delete_message_confirm(request, id):
     message = Message.objects.get(id=id)
-    message.delete()
-    return redirect('/discussion/<uuid:id>')
+    if request.user.id == message.created_by.id: 
+        message.delete()
+        return redirect(f'/subchannel/{message.discussion_id.id}')
+    else:
+        return redirect(f'/subchannel/{message.discussion_id.id}')
