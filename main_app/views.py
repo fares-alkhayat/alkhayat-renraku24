@@ -31,12 +31,12 @@ def dashboard(request):
     return render(request, 'dashboard.html')
 
 def channels(request):
-    channels = Channel.objects.all()
+    channels = Channel.objects.all().order_by('id').values()
     return render(request, 'channels.html',{'channels': channels})
 
 def subchannels(request, id):
     channel = Channel.objects.get(id=id)
-    subchannels = Subchannel.objects.filter(channel_id=channel.id)
+    subchannels = Subchannel.objects.filter(channel_id=channel.id).order_by('id').values()
     return render(request, 'subchannels.html',{'channels': channels, 'subchannels': subchannels})
 
 def topics(request, id):
