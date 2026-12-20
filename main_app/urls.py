@@ -23,6 +23,7 @@ urlpatterns = [
     path('message/<uuid:id>/edit/', views.edit_message),
     path('message/<uuid:id>/delete/', views.delete_message),
     path('message/<uuid:id>/delete/yes', views.delete_message_confirm),
+    path('goto/', views.goto)
 
 
 

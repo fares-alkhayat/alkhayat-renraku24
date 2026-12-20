@@ -1,4 +1,61 @@
 {% extends 'base.html' %}
 {% block content %}
-    <h1>Welcome {{ user.username }}!</h1>
-{% endblock %}
+
+    <h1>Go to...</h1>
+    
+    <fieldset>
+
+        <legend>Select a channel.</legend>
+        <a href="/channel/1">1</a>
+                <a href="/channel/2">2</a>
+                <a href="/channel/3">3</a>
+                <a href="/channel/4">4</a>
+                <a href="/channel/5">5</a>
+                <a href="/channel/6">6</a>
+                <a href="/channel/7">7</a>
+                <a href="/channel/8">8</a>
+                <a href="/channel/9">9</a>
+                <a href="/channel/10">10</a>
+                <a href="/channel/11">11</a>
+                <a href="/channel/12">12</a>
+                <a href="/channel/13">13</a>
+                <a href="/channel/14">14</a>
+                <a href="/channel/15">15</a>
+                <a href="/channel/16">16</a>
+                <a href="/channel/17">17</a>
+                <a href="/channel/18">18</a>
+                <a href="/channel/19">19</a>
+                <a href="/channel/20">20</a>
+                <a href="/channel/21">21</a>
+                <a href="/channel/22">22</a>
+                <a href="/channel/23">23</a>
+                <a href="/channel/24">24</a>
+                <a href="/channel/25">25</a>
+                <a href="/channel/26">26</a>
+                <a href="/channel/27">27</a>
+                <a href="/channel/28">28</a>
+                <a href="/channel/29">29</a>
+                <a href="/channel/30">30</a>
+                <a href="/channel/31">31</a>
+                <a href="/channel/32">32</a>
+
+    </fieldset>
+
+    <br>
+    
+    <fieldset>
+
+        <legend>To redirect, choose a type of item and insert its corresponding ID.</legend>
+
+        <p>Subchannel number: <input type="number" min="1"></input> <button>Redirect</button></p>
+        <p>Topic ID: <input type="text" minlength="36" maxlength="36"> <button>Redirect</button></input></p>
+        <p>Discussion ID: <input type="text" minlength="36" maxlength="36"> <button>Redirect</button></input></p>
+        <p>Message ID: <input type="text" minlength="36" maxlength="36"> <button>Redirect</button></input></p>
+
+    </fieldset>
+
+    <ul>
+        <li>Channel numbers can be redirected to anywhere, as an integer from 1 to 32.</li>
+        <li>Subchannel numbers can be redirected to anywhere, as an integer, based on the number of available subchannels, starting from 1.</li>
+        <li>Topic, discussion and message IDs can be redirected to anywhere, given that it is a valid UUID, consisting of 36 characters. The format for a UUID, is xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.</li>
+    {% endblock %}

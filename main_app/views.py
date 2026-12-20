@@ -30,6 +30,9 @@ def signup(request):
 def dashboard(request):
     return render(request, 'dashboard.html')
 
+def goto(request):
+    return render(request, 'go-to.html')
+
 def channels(request):
     channels = Channel.objects.all().order_by('id').values()
     return render(request, 'channels.html',{'channels': channels})
