@@ -108,6 +108,10 @@ SECRET_KEY = os.environ['SECRET_KEY']
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
+
+# Password validation
+# https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -142,12 +146,9 @@ USE_I18N = True
 
 USE_TZ = True
 
-COUNTRIES_OVERRIDE = {
-    'IL': None,
-    'IR': None,
-    'KP': None,
-}
+DATE_FORMAT = '%Y-%m-%d'
 
+TIME_FORMAT = '%H:%M:%S'
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
@@ -163,6 +164,7 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
 
 
 LOGIN_URL = '/login'
