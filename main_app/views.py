@@ -4,6 +4,7 @@ from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
 from .models import Channel, Subchannel, Topic, Discussion, Message
 from .forms import TopicForm, DiscussionForm, MessageForm, RegistForm
+from django.contrib import messages
 
 
 def home(request):
@@ -52,10 +53,10 @@ def discussions(request, id):
     discussions = Discussion.objects.filter(topic_id=topic.id)
     return render(request, 'discussions.html',{'topics': topics, 'discussions': discussions})
 
-def messages(request, id):
+def message_list(request, id):
     discussion = Discussion.objects.get(id=id)
-    messages = Message.objects.filter(discussion_id=discussion.id)
-    return render(request, 'messages.html',{'discussions': discussions, 'messages': messages})
+    messagelist = Message.objects.filter(discussion_id=discussion.id)
+    return render(request, 'messages.html',{'discussions': discussions, 'messages': messagelist})
 
 def create_topic(request):
     if request.method == 'POST':
@@ -102,7 +103,7 @@ def edit_topic(request, id):
                 topic = form.save()
             return redirect(f'/subchannel/{topic.subchannel_id.id}')
     else:
-            return redirect(f'/subchannel/{topic.subchannel_id.id}')
+            messages.add_message(request, messages.ERROR, "This action cannot be done because this topic does not belong to you, or you are not currently signed in.")
 
     form = TopicForm(instance=topic)
     return render(request,'topic_form.html',{'form':form})
@@ -116,7 +117,7 @@ def edit_discussion(request, id):
                 discussion = form.save()
             return redirect(f'/subchannel/{discussion.topic_id.id}')
     else:
-        return redirect(f'/subchannel/{discussion.topic_id.id}')
+        messages.add_message(request, messages.ERROR, "This action cannot be done because this discussion does not belong to you, or you are not currently signed in.")
 
 
     form = DiscussionForm(instance=discussion)
@@ -131,7 +132,7 @@ def edit_message(request, id):
                 message = form.save()
                 return redirect(f'/subchannel/{message.discussion_id.id}')
     else:
-        return redirect(f'/subchannel/{message.discussion_id.id}')
+        messages.add_message(request, messages.ERROR, "This action cannot be done because this message does not belong to you, or you are not currently signed in.")
 
     form = MessageForm(instance=message)
     return render(request,'message_form.html',{'form':form})
@@ -146,7 +147,7 @@ def delete_topic_confirm(request, id):
         topic.delete()
         return redirect(f'/subchannel/{topic.subchannel_id.id}')
     else:
-        return redirect(f'/subchannel/{topic.subchannel_id.id}')
+        messages.add_message(request, messages.ERROR, "This action cannot be done because this topic does not belong to you, or you are not currently signed in.")
 
 def delete_discussion(request, id):
     discussion = Discussion.objects.get(id=id)
@@ -158,7 +159,7 @@ def delete_discussion_confirm(request, id):
         discussion.delete()
         return redirect(f'/subchannel/{discussion.topic_id.id}')
     else:
-        return redirect(f'/subchannel/{discussion.topic_id.id}')
+        messages.add_message(request, messages.ERROR, "This action cannot be done because this discussion does not belong to you, or you are not currently signed in.")
 
 def delete_message(request, id):
     message = Message.objects.get(id=id)
@@ -170,7 +171,7 @@ def delete_message_confirm(request, id):
         message.delete()
         return redirect(f'/subchannel/{message.discussion_id.id}')
     else:
-        return redirect(f'/subchannel/{message.discussion_id.id}')
+        messages.add_message(request, messages.ERROR, "This action cannot be done because this message does not belong to you, or you are not currently signed in.")
 
 
 def subchannel_search(request):
