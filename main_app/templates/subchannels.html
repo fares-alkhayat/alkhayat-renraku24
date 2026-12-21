@@ -2,7 +2,7 @@
 {% block content %}
 
     {% for subchannel in subchannels|slice:":1" %}
-    <h1>Channel: {{ subchannel.channel_id_id }} </h1>
+    <h1>Channel {{ subchannel.channel_id_id }}</h1>
     {% endfor %}
 
     {% for subchannel in range %}{% endfor %}

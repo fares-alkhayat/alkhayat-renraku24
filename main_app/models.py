@@ -61,6 +61,7 @@ gender = [
 
 # Create your models here.
 class CustomUser(AbstractUser):
+     id = models.BigAutoField(primary_key=True, null=False)
      user_uuid = models.UUIDField(default=uuid.uuid7, null=False, editable=False)
      about = models.CharField()
      gender = models.CharField(choices=gender, null=False, default='M')
@@ -106,6 +107,7 @@ class Subchannel(models.Model):
     
 class Topic(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False)
+    topic_number = models.BigIntegerField(null=False)
     topic_name = models.CharField(null=False)
     topic_description = models.CharField(null=False)
     subchannel_id = models.ForeignKey(Subchannel, on_delete=models.SET_NULL, related_name='topic_contents', null=True)
@@ -118,6 +120,7 @@ class Topic(models.Model):
     
 class Discussion(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False)
+    discussion_number = models.BigIntegerField(null=False)
     discussion_name = models.CharField(null=False, default='')    
     discussion_message = models.CharField(null=False)
     topic_id = models.ForeignKey(Topic, on_delete=models.SET_NULL, related_name='discussion_contents', null=True)
@@ -132,6 +135,7 @@ class Discussion(models.Model):
     
 class Message(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False)
+    message_number = models.BigIntegerField(null=False)
     message_text = models.CharField(null=False)
     discussion_id = models.ForeignKey(Discussion, on_delete=models.SET_NULL, related_name='message_of_discussion', null=True)
     # upvote_count =

@@ -9,7 +9,7 @@
     <h2>{{one_discussion.discussion_name}}</h2>
     <p>{{one_discussion.discussion_message}}</p>
     <p>Created by {{one_discussion.created_by.username}} on {{one_discussion.created_at | date:'Y-m-d H:i:s O'}} | Updated on {{one_discussion.updated_at | date:'Y-m-d H:i:s O'}}</p>
-    <p>ID: {{one_discussion.id}}</p>
+    <p>ID: {{one_discussion.id}} | Seq. # {{one_discussion.discussion_number}}</p>
     <p>{{one_discussion.discussion_description}}</p>
     <a href="/discussion/{{one_discussion.id}}/">Open Discussion</a>
     {% if user.id == one_discussion.created_by.id %}

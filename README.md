@@ -126,7 +126,7 @@ Languages | EJS, JS, CSS3 | Python, HTML5, CSS3 |
 Databases | MongoDB | PostgreSQL (SQL) |
 Framework | Node.js | Django |
 Administrated Channels | 8 (4 channels + 4 misc channels) | 32 (16 channels + 16 language-specific channels) |
-ID Conventions | UUIDv7 | UUIDv7 + serial/sequential numbering |
+ID Conventions | UUIDv7 | UUIDv7 + 64-bit sequential numbering |
 Password Hashing Algorithm | bcrypt | Argon2id |
 Interface Languages | English | English and Japanese (coming soon) |
 Main Channel/Message Languages | English | English and Japanese (channels 1 to 16) |
