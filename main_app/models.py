@@ -94,6 +94,7 @@ class Channel(models.Model):
         return f'Channel {self.id}: {self.channel_name}'
     
 class Subchannel(models.Model):
+    id = models.BigAutoField(primary_key=True, null=False)
     subchannel_uuid = models.UUIDField(primary_key=False, default=uuid.uuid7, editable=False)
     subchannel_name = models.CharField(null=False)
     subchannel_description = models.CharField(null=False)
@@ -106,8 +107,8 @@ class Subchannel(models.Model):
         return f'{self.channel_id.id}.{self.id}: {self.channel_id.channel_name} / {self.subchannel_name}'
     
 class Topic(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False)
-    topic_number = models.BigIntegerField(null=False)
+    id = models.BigAutoField(primary_key=True, null=False)
+    topic_uuid = models.UUIDField(primary_key=False, default=uuid.uuid7, editable=False)
     topic_name = models.CharField(null=False)
     topic_description = models.CharField(null=False)
     subchannel_id = models.ForeignKey(Subchannel, on_delete=models.SET_NULL, related_name='topic_contents', null=True)
@@ -119,8 +120,8 @@ class Topic(models.Model):
         return f'{self.topic_name}'
     
 class Discussion(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False)
-    discussion_number = models.BigIntegerField(null=False)
+    id = models.BigAutoField(primary_key=True, null=False)
+    discussion_uuid = models.UUIDField(primary_key=False, default=uuid.uuid7, editable=False)
     discussion_name = models.CharField(null=False, default='')    
     discussion_message = models.CharField(null=False)
     topic_id = models.ForeignKey(Topic, on_delete=models.SET_NULL, related_name='discussion_contents', null=True)
@@ -134,8 +135,8 @@ class Discussion(models.Model):
         return f'{self.discussion_name}'
     
 class Message(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False)
-    message_number = models.BigIntegerField(null=False)
+    id = models.BigAutoField(primary_key=True, null=False)
+    message_uuid = models.UUIDField(primary_key=False, default=uuid.uuid7, editable=False)
     message_text = models.CharField(null=False)
     discussion_id = models.ForeignKey(Discussion, on_delete=models.SET_NULL, related_name='message_of_discussion', null=True)
     # upvote_count =

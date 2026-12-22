@@ -52,17 +52,17 @@
         </form>
 
         <form action="/search=topic">
-        <p>Topic ID: <input name='query' type="text" minlength="36" maxlength="36"> <button>Redirect</button></input></p>
+        <p>Topic number: <input name='query' type="number" min="1"> <button>Redirect</button></input></p>
         </form>
 
         <form action="/search=discussion">
-        <p>Discussion ID: <input name='query' type="text" minlength="36" maxlength="36"> <button>Redirect</button></input></p>
+        <p>Discussion number: <input name='query' type="number" min="1"> <button>Redirect</button></input></p>
         </form>
 
     </fieldset>
 
     <ul>
         <li>Channel numbers can be redirected to anywhere, as an integer from 1 to 32.</li>
-        <li>Subchannel numbers can be redirected to anywhere, as an integer, based on the number of available subchannels, starting from 1.</li>
-        <li>Topic, discussion and message IDs can be redirected to anywhere, given that it is a valid UUID, consisting of 36 characters. The format for a UUID, is xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.</li>
+        <li>Subchannel, topic, discussion and message numbers can be redirected to anywhere, as an integer, based on the number of available subchannels, starting from 1.</li>
+        
     {% endblock %}
