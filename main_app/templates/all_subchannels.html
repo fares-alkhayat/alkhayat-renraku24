@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+
+    {% for subchannel in subchannels|slice:":1" %}
+    <h1>All Subchannels in the Renraku24</h1>
+    {% endfor %}
+
+    {% for subchannel in range %}{% endfor %}
+    
+    {% for one_subchannel in subchannels %}
+    <fieldset>
+    <h2>Subchannel {{one_subchannel.id}}: {{one_subchannel.subchannel_name}}</h2>
+    <p>{{one_subchannel.subchannel_description}}</p>
+    <a href="/subchannel/{{one_subchannel.id}}">Open Subchannel</a>
+
+    </fieldset>
+
+    {% endfor %}
+        {% endblock %}

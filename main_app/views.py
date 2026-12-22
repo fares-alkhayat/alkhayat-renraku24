@@ -43,6 +43,10 @@ def subchannels(request, id):
     subchannels = Subchannel.objects.filter(channel_id=channel.id).order_by('id').values()
     return render(request, 'subchannels.html',{'channels': channels, 'subchannels': subchannels})
 
+def all_subchannels(request):
+    subchannels = Subchannel.objects.all().order_by('id').values()
+    return render(request, 'all_subchannels.html',{'subchannels': subchannels})
+
 def topics(request, id):
     subchannel = Subchannel.objects.get(id=id)
     topics = Topic.objects.filter(subchannel_id=subchannel.id)
@@ -53,10 +57,20 @@ def discussions(request, id):
     discussions = Discussion.objects.filter(topic_id=topic.id)
     return render(request, 'discussions.html',{'topics': topics, 'discussions': discussions})
 
+# def discussions_by_topic_number(request, id):
+#   topic = Topic.objects.get(id=id)
+#   discussions = Discussion.objects.filter(discussion_number=id)
+#   return render(request, 'discussions.html',{'topics': topic, 'discussions': discussions})
+
 def message_list(request, id):
     discussion = Discussion.objects.get(id=id)
     messagelist = Message.objects.filter(discussion_id=discussion.id)
     return render(request, 'messages.html',{'discussions': discussions, 'messages': messagelist})
+
+# def message_list_by_discussion_number(request, id):
+#    discussion = Discussion.objects.get(id=id)
+#    messagelist = Message.objects.filter(discussion_id=discussion.discussion_number)
+#    return render(request, 'messages.html',{'discussions': discussions, 'messages': messagelist})
 
 def create_topic(request):
     if request.method == 'POST':
