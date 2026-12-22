@@ -1,4 +1,31 @@
 {% extends 'base.html' %}
 {% block content %}
-    <h1>Welcome {{ user.username }}!</h1>
+    <h1>Today's Information</h1>
+
+    <h2>The Market</h2>
+<script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-symbol-info.js"></script>
+
+<tv-symbol-info symbol="INDEX:NKY" theme="dark"></tv-symbol-info>
+
+<script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-symbol-info.js"></script>
+
+<tv-symbol-info symbol="IG:TOPIX" theme="dark"></tv-symbol-info>
+
+<script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-symbol-info.js"></script>
+
+<tv-symbol-info symbol="FX_IDC:USDJPY" theme="dark"></tv-symbol-info>
+
+<script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-symbol-info.js"></script>
+
+<tv-symbol-info symbol="BITFLYER:BTCJPY" theme="dark"></tv-symbol-info>
+
+<script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-forex-table.js"></script>
+
+<tv-forex-table currencies="JPY,USD,EUR,GBP,CHF,AUD,CAD" theme="dark"></tv-forex-table>
+
+
+<h2>Weather</h2>
+
+<iframe width="800" height="800" src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=default&metricTemp=default&metricWind=km/h&zoom=5&overlay=temp&product=ecmwf&level=surface&lat=32.399&lon=139.922&detailLat=35.683&detailLon=139.759&detail=true&pressure=true&message=true" frameborder="0"></iframe>
+
 {% endblock %}

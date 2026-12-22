@@ -185,3 +185,9 @@ def topic_search(request):
 def discussion_search(request):
     number = request.GET['query']
     return redirect(f'/discussion/{number}')
+
+def today(request):
+    return render(request, 'today.html')
+
+def database(request):
+    return render(request, 'database.html')

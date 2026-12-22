@@ -26,7 +26,9 @@ urlpatterns = [
     path('goto/', views.goto),
     path('search=subchannel/', views.subchannel_search),
     path('search=topic/', views.topic_search),
-    path('search=discussion/', views.discussion_search)
+    path('search=discussion/', views.discussion_search),
+    path('today/', views.today),
+    path('database/', views.database),
 
 
 ]
