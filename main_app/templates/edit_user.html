@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Sign up | Django Starter{% endblock %}
+{% block content %}
+<section class="card auth-card">
+    <h1>Create an account</h1>
+    <fieldset>
+        <legend>Rules</legend>
+        <ul>
+            <li>Please answer ALL fields honestly and accurately.</li>
+            <li>Please do not use any inappropriate or obscene information. </li>
+            <li>When choosing a language, you must choose your primary language. A primary language is the language you use most often, and is not necessarily your native language. Example: If you are a person whose native language is English, but you always use French when communicating with others instead of English, enter "French" as your language.</li>
+            <li>When registering, please consult your government or local authorities about the minimum age for registering for social networking services in your country. If there is no applicable age limit for your country or region, the default permitted minimum age of a person in Renraku24 shall be no less than 13 years old.</li>
+            <li>By registering to Renraku24, you shall agree to all terms as described in the <a href="https://github.com/fares-alkhayat/alkhayat-renraku24/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a>.</li>
+        </ul>
+    </fieldset>
+    <form method="post" action="/signup/">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Sign up</button>
+    </form>
+    <p>Already have an account? <a href="/auth/login">Log in</a>.</p>
+</section>
+{% endblock %}

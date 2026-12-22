@@ -2,7 +2,7 @@
 {% block title %}Sign up | Django Starter{% endblock %}
 {% block content %}
 <section class="card auth-card">
-    <h1>Create an account</h1>
+    <h1>Edit an account</h1>
     <fieldset>
         <legend>Rules</legend>
         <ul>
@@ -16,7 +16,7 @@
     <form method="post" action="/signup/">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit">Sign up</button>
+        <button type="submit">Edit Account</button>
     </form>
     <p>Already have an account? <a href="/auth/login">Log in</a>.</p>
 </section>
