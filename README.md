@@ -50,7 +50,7 @@ It is imperative that all provided information by the user must be completely tr
 
 6. --
 
-    Each channel and subchannel shall be numbered sequentially in order of creation (channels from 1 to 32, subchannels from 1 to varied), and all data at the topic level and below including the identification of users shall be numbered using UUIDv7, a time-ordered and lexicologically sortable hexadecimal number.
+    Each channel and subchannel shall be numbered sequentially in order of creation (channels from 1 to 32, subchannels from 1 to varied), and all data at the topic level and below, and including users themselves, shall also be identifable using a sequential number based on the category of items. Items shall also be numbered using UUIDv7, a time-ordered and lexicologically sortable hexadecimal number, which will not be used as a primary key but a secondary identifier used for debugging and reference purposes.
 
     b. Channels 1 to 15 represent the main channels for communication, based on the genre of discussions and messages. In these channels, a user may submit topics, discussions, and messages in either English, Japanese or both.
 
@@ -68,9 +68,9 @@ It is imperative that all provided information by the user must be completely tr
 
 10. The user can immediately search for a channel/subchannel number or a topic/discussion ID instantaneously using the "Go to" button on the navbar.
 
-11. On the homepage, a user can be able to spark some ideas of their discussions using news features, like foreign exchange rates, weather conditions and many headlines using RSS feeds.
+11. On the homepage, a user can be able to spark some ideas of their discussions using news features, like foreign exchange rates and weather conditions.
 
-12. The user can now be able to access certain databases that he/she would like to access using API calls from other websites and instantaneously gather information about desired things.
+12. The user can now be able to access certain databases that he/she would like to access using API calls from other websites and instantaneously gather information about desired things. (coming soon)
 
 13. The user can be able to access the Alkhayat Super Quiz (beta) which is a quiz game created and released in 2026-10.
 
@@ -109,12 +109,12 @@ Tables (Total) | 6 (15) | auth_user, main_app_channel, main_app_subchannel, main
 
 Table | Meaning | Description |
 ----- | ------- | ----------- |
-`auth_user` | Users | A fundamental table consisting of all users and information of users present in the Renraku24 server. Each user shall be identified using a `uuid` as its primary key. |
-`main_app_channel` | Channels | A table consisting of all channels in the server. Channels (and subchannels) shall not use a `uuid` except for reference and debugging purposes, instead they shall use a sequential number, `serial` (otherwise known as a sequential `int`) to identify channel and subchannel numbers. |
-`main_app_subchannel` | Subchannels | A table consisting of all subchannels present in the server. As mentioned, subchannels shall use `serial` for numbering. Furthermore, subchannels shall be under relations to their own respective channels using `channel_id_id` as its relational point. |
-`main_app_topic` | Topics | A table consisting of all registered topics in the server. For topics and below it, all items shall be numbered with a `uuid` instead of a `serial` integer for a primary key. Topics shall be related to respective subchannels using `subchannel_id_id`. |
-`main_app_discussion` | Discussions | A table consisting of all registered discussions in the server. Discussions shall be related to respective topics using `topic_id_id`, where both `uuid` numbers shall be related to each other. |
-`main_app_message` | Messages | A table consisting of all registered messages in the server. Discussions shall be related to respective topics using `discussion_id_id`, where both `uuid` numbers shall be related to each other. |
+`auth_user` | Users | A fundamental table consisting of all users and information of users present in the Renraku24 server. Each user shall be identified using a `id` as its primary key. |
+`main_app_channel` | Channels | A table consisting of all channels in the server. All items in all five levels shall utilise an `id` whereas it is a primary key and a `uuid` which is not a primary key but a secondary identifier used for reference and debugging purposes. Every `id` shall use an auto-incrementing sequential number, `serial` (otherwise known as a sequential `int`) to identify items in each category. |
+`main_app_subchannel` | Subchannels | A table consisting of all subchannels present in the server. As mentioned, subchannels and items below itshall use `serial` for numbering. Furthermore, subchannels shall be under relations to their own respective channels using `channel_id_id` as its relational point. |
+`main_app_topic` | Topics | A table consisting of all registered topics in the server. Topics shall be related to respective subchannels using `id` numbers categorised under `subchannel_id_id`. |
+`main_app_discussion` | Discussions | A table consisting of all registered discussions in the server. Discussions shall be related to respective topics using `topic_id_id`, where both `id` numbers shall be related to each other. |
+`main_app_message` | Messages | A table consisting of all registered messages in the server. Discussions shall be related to respective topics using `discussion_id_id`, where both `id` numbers shall be related to each other. |
 
 ## Comparison between Renraku and Renraku24
 
@@ -126,7 +126,7 @@ Languages | EJS, JS, CSS3 | Python, HTML5, CSS3 |
 Databases | MongoDB | PostgreSQL (SQL) |
 Framework | Node.js | Django |
 Administrated Channels | 8 (4 channels + 4 misc channels) | 32 (16 channels + 16 language-specific channels) |
-ID Conventions | UUIDv7 | UUIDv7 + 64-bit sequential numbering |
+ID Conventions | UUIDv7 | 64-bit sequential numbering (+ UUIDv7) |
 Password Hashing Algorithm | bcrypt | Argon2id |
 Interface Languages | English | English and Japanese (coming soon) |
 Main Channel/Message Languages | English | English and Japanese (channels 1 to 16) |
@@ -156,6 +156,7 @@ Channel Numbers | Channel |
 14 | Community Contributions |
 15 | Miscellaneous |
 16 | Renraku24 Contact and Information |
+17 ~ 32 | Language-specific Channels |
 
 This website and its database are using the global UTF-8 encoding. All languages should be entirely supported.
 
@@ -193,3 +194,5 @@ Weather in Tokyo | Weather | sitecreation.co.jp | Japanese |
 ## Contribution Covenant
 
 All administrators, moderators, users and guests in Renraku24 and GitHub contributors and all those involved in this project are subject to all terms of the Contributor Covenant, version 3.0, which is attached and pushed in this repository.
+
+The Covenant is available for viewing in both English and Japanese.
