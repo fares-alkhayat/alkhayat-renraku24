@@ -6,13 +6,17 @@
     
     <a href="/topic/create/">Create Topic</a>
 
-    <fieldset>
-
     {% for one_topic in topics %}
+
+    <fieldset>
+    
     <h2>{{one_topic.topic_name}}</h2>
-    <p>Created by {{one_topic.created_by.username}} on {{one_topic.created_at | date:'Y-m-d H:i:s O'}} | Updated on {{one_topic.updated_at | date:'Y-m-d H:i:s O'}}</p>
-    <p>Seq. # {{one_topic.id}} [UUID: {{one_topic.topic_uuid}}]</p>
     <p>{{one_topic.topic_description}}</p>
+    <br>
+    <p>Created by {{one_topic.created_by.username}} on {{one_topic.created_at | date:'Y-m-d H:i:s O'}} | Updated on {{one_topic.updated_at | date:'Y-m-d H:i:s O'}}</p>
+    <p style="color: #808080"><i>UNIX Time: {{one_topic.created_timestamp}} | Updated on {{one_topic.updated_timestamp}}</i></p>
+    <p>Seq. # {{one_topic.id}}</p>
+    <p style="color: #808080"><i>[UUID: {{one_topic.topic_uuid}}]</i></p>
     <a href="/topic/{{one_topic.id}}/">Open Topic</a>
     {% if user.id == one_topic.created_by.id %}
     <a href="/topic/{{one_topic.id}}/edit">Edit Topic</a>
