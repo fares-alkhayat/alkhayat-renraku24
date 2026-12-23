@@ -2,8 +2,8 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
-from .models import Channel, Subchannel, Topic, Discussion, Message
-from .forms import TopicForm, DiscussionForm, MessageForm, RegistForm
+from .models import Channel, Subchannel, Topic, Discussion, Message, CustomUser
+from .forms import TopicForm, DiscussionForm, MessageForm, RegistForm, UserEditForm
 from django.contrib import messages
 
 
@@ -26,6 +26,19 @@ def signup(request):
 
     return render(request, 'registration/signup.html', {'form': form})
 
+def edit_user(request, id):
+    user = CustomUser.objects.get(id=id)
+    if request.user.id == user.id:
+        if request.method == 'POST':
+            form = UserEditForm(request.POST, instance=user)
+            if form.is_valid():
+                user = form.save()
+            return redirect('/dashboard')
+    else:
+            messages.add_message(request, messages.ERROR, "This action cannot be done because you are not currently signed in.")
+
+    form = UserEditForm(instance=user)
+    return render(request,'edit_user.html',{'form':form})
 
 @login_required
 def dashboard(request):

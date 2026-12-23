@@ -32,6 +32,6 @@ urlpatterns = [
     path('search=discussion/', views.discussion_search),
     path('today/', views.today),
     path('database/', views.database),
-
+    path('edit-user/<int:id>', views.edit_user)
 
 ]
