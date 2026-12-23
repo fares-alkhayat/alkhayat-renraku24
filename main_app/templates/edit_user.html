@@ -4,6 +4,11 @@
 <section class="card auth-card">
     <h1>Edit account</h1>
     <fieldset>
+        <legend>WARNING!</legend>
+        <p style="color: #FF0000">You will be signed out of the server after editing your profile. To continue using Renraku24, you need to log back in.</p>
+    </fieldset>
+    <br>
+    <fieldset>
         <legend>Rules</legend>
         <ul>
             <li>Please answer ALL fields honestly and accurately.</li>
@@ -13,7 +18,15 @@
             <li>By editing your account in Renraku24, you shall agree to all terms as described in the <a href="https://github.com/fares-alkhayat/alkhayat-renraku24/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a>.</li>
         </ul>
     </fieldset>
-    <form method="post" action="/edit-user/{{user.id}}">
+    <br>
+    <fieldset>
+        <legend>Profile Information</legend>
+        <p>Username: {{user.username}}</p>
+        <p>User # {{user.id}}</p>
+        <p>UUID: {{user.user_uuid}}</p>
+    </fieldset>
+
+    <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit">Edit User</button>

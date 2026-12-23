@@ -4,8 +4,6 @@ from zoneinfo import ZoneInfo
 import pytz
 from timezone_field import TimeZoneField
 from django.core.exceptions import ValidationError
-from langcodes import Language
-import language_data
 from unixtimestampfield.fields import UnixTimeStampField
 
 # Create your models here.

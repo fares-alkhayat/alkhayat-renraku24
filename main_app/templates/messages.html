@@ -1,13 +1,17 @@
 {% extends 'base.html' %}
 {% block content %}
-    <!-- <h2>Channel {{channel.id}} | Subchannel {{subchannel.id}}
-    <h1>Subchannel {{subchannel.id}}: {{subchannel.subchannel_name}}</h1> -->
-    
-        <a href="/message/create/">Create Message</a>
 
-    <fieldset>
+    {% for message in messages|slice:":1" %}
+    <h1>Discussion # {{ message.discussion_id_id }}</h1>
+    {% endfor %}
+    
+    <a href="/message/create/">Create Message</a>
+    <br>
 
     {% for one_message in messages %}
+    
+    <fieldset>
+
     <p>{{one_message.message_text}}</p>
     <p>Created by {{one_message.created_by.username}} on {{one_message.created_at | date:'Y-m-d H:i:s O'}} | Updated on {{one_message.updated_at | date:'Y-m-d H:i:s O'}}</p>
     <p>Seq # {{one_message.id}} [UUID: {{one_message.message_uuid}}]</p>

@@ -1,11 +1,17 @@
 {% extends 'base.html' %}
 {% block content %}
 
-    <a href="/discussion/create/">Create Discussion</a>
+    {% for discussion in discussions|slice:":1" %}
+    <h1>Topic # {{ discussion.topic_id_id }}</h1>
+    {% endfor %}
 
-    <fieldset>
+    <a href="/discussion/create/">Create Discussion</a>
+    <br>
 
     {% for one_discussion in discussions %}
+    
+    <fieldset>
+        
     <h2>{{one_discussion.discussion_name}}</h2>
     <p>{{one_discussion.discussion_message}}</p>
     <p>Created by {{one_discussion.created_by.username}} on {{one_discussion.created_at | date:'Y-m-d H:i:s O'}} | Updated on {{one_discussion.updated_at | date:'Y-m-d H:i:s O'}}</p>
@@ -17,7 +23,8 @@
     <a href="/discussion/{{one_discussion.id}}/delete">Delete Discussion</a>
     {% endif %}
 
-
     </fieldset>
+
     {% endfor %}
+
 {% endblock %}

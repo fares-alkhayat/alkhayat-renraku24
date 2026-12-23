@@ -27,4 +27,4 @@ class RegistForm(UserCreationForm):
 class UserEditForm(UserCreationForm):
     class Meta:
         model = CustomUser
-        fields = UserCreationForm.Meta.fields + ('about','gender','date_of_birth','country','language','timezone')
+        fields = ('first_name','last_name','about','gender','date_of_birth','country','language','timezone')

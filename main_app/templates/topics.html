@@ -1,11 +1,13 @@
 {% extends 'base.html' %}
 {% load unixtimestampfield %}
 {% block content %}
-    <!-- <h2>Channel {{channel.id}} | Subchannel {{subchannel.id}}
-    <h1>Subchannel {{subchannel.id}}: {{subchannel.subchannel_name}}</h1> -->
+
+    {% for topic in topics|slice:":1" %}
+    <h1>Subchannel {{ topic.subchannel_id_id }}</h1>
+    {% endfor %}
     
     <a href="/topic/create/">Create Topic</a>
-
+    <br>
     {% for one_topic in topics %}
 
     <fieldset>

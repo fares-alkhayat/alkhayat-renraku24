@@ -28,17 +28,16 @@ def signup(request):
 
 def edit_user(request, id):
     user = CustomUser.objects.get(id=id)
-    if request.user.id == user.id:
-        if request.method == 'POST':
+    if request.method == 'POST':
             form = UserEditForm(request.POST, instance=user)
             if form.is_valid():
                 user = form.save()
-            return redirect('/dashboard')
+                return redirect('/dashboard')
     else:
+            form = UserEditForm(instance=user)
             messages.add_message(request, messages.ERROR, "This action cannot be done because you are not currently signed in.")
 
-    form = UserEditForm(instance=user)
-    return render(request,'edit_user.html',{'form':form})
+    return render(request,'edit_user.html',{'form':form, 'user': user})
 
 @login_required
 def dashboard(request):
