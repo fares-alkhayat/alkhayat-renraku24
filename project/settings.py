@@ -39,8 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'main_app',
     'django_countries',
-    'rest_framework'
-]
+    'rest_framework',
+    'unixtimestampfield']
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

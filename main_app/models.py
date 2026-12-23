@@ -6,6 +6,7 @@ from timezone_field import TimeZoneField
 from django.core.exceptions import ValidationError
 from langcodes import Language
 import language_data
+from unixtimestampfield.fields import UnixTimeStampField
 
 # Create your models here.
 from django.contrib.auth.models import AbstractUser
@@ -115,6 +116,8 @@ class Topic(models.Model):
     created_by = models.ForeignKey(CustomUser, on_delete=models.SET_NULL, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    created_timestamp = UnixTimeStampField(auto_now_add=True, use_numeric=True)
+    updated_timestamp = UnixTimeStampField(auto_now=True)
 
     def __str__(self) -> None:
         return f'{self.topic_name}'
@@ -130,6 +133,9 @@ class Discussion(models.Model):
     created_by = models.ForeignKey(CustomUser, on_delete=models.SET_NULL, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    created_timestamp = UnixTimeStampField(auto_now_add=True)
+    created_timestamp = UnixTimeStampField(auto_now_add=True, use_numeric=True)
+    updated_timestamp = UnixTimeStampField(auto_now=True)
 
     def __str__(self) -> None:
         return f'{self.discussion_name}'
@@ -144,6 +150,8 @@ class Message(models.Model):
     created_by = models.ForeignKey(CustomUser, on_delete=models.SET_NULL, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    created_timestamp = UnixTimeStampField(auto_now_add=True, use_numeric=True)
+    updated_timestamp = UnixTimeStampField(auto_now=True)
 
     def __str__(self) -> None:
         return f'{self.message_text}'
