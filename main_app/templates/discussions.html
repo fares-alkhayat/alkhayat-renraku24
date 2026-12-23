@@ -14,8 +14,10 @@
         
     <h2>{{one_discussion.discussion_name}}</h2>
     <p>{{one_discussion.discussion_message}}</p>
-    <p>Created by {{one_discussion.created_by.username}} on {{one_discussion.created_at | date:'Y-m-d H:i:s O'}} | Updated on {{one_discussion.updated_at | date:'Y-m-d H:i:s O'}}</p>
-    <p>Seq. # {{one_discussion.id}} [UUID: {{one_discussion.discussion_uuid}}]</p>
+    <p style="color: #FFFF00">Rules: {{one_discussion.discussion_rules}}</p>
+    <br>
+    <p>Discussion # {{one_discussion.id}} created by {{one_discussion.created_by.username}} on {{one_discussion.created_at | date:'Y-m-d H:i:s O'}} | Updated on {{one_discussion.updated_at | date:'Y-m-d H:i:s O'}}</p>
+    <p style="color: #808080"> UNIX Time: {{one_discussion.created_timestamp}} | Updated on: {{one_discussion.updated_timestamp}} | UUID: {{one_discussion.discussion_uuid}}</p>
     <p>{{one_discussion.discussion_description}}</p>
     <a href="/discussion/{{one_discussion.id}}/">Open Discussion</a>
     {% if user.id == one_discussion.created_by.id %}

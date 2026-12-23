@@ -11,6 +11,8 @@
     <fieldset>
     <h2>Subchannel {{one_subchannel.id}}: {{one_subchannel.subchannel_name}}</h2>
     <p>{{one_subchannel.subchannel_description}}</p>
+    <p style="color: #FFFF00">Rules: {{one_subchannel.subchannel_rules}}</p>
+    <p>Launched on {{one_subchannel.created_at|date:'Y-m-d'}}<p>
     <a href="/subchannel/{{one_subchannel.id}}">Open Subchannel</a>
 
     </fieldset>

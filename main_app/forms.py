@@ -7,7 +7,7 @@ from django.contrib.auth.forms import UserCreationForm
 class TopicForm(forms.ModelForm):
     class Meta:
         model=Topic
-        fields=['topic_name','topic_description','subchannel_id']
+        fields=['topic_name','topic_description','topic_rules','subchannel_id']
 
 class DiscussionForm(forms.ModelForm):
     class Meta:

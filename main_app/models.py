@@ -103,6 +103,7 @@ class Subchannel(models.Model):
     subchannel_uuid = models.UUIDField(primary_key=False, default=uuid.uuid7, editable=False)
     subchannel_name = models.CharField(null=False)
     subchannel_description = models.CharField(null=False)
+    subchannel_rules = models.CharField()
     created_by = models.ForeignKey(CustomUser, on_delete=models.SET_NULL, null=True)
     channel_id = models.ForeignKey(Channel, on_delete=models.SET_NULL, related_name='subchannel_contents', null=True)
 
@@ -118,6 +119,7 @@ class Topic(models.Model):
     topic_uuid = models.UUIDField(primary_key=False, default=uuid.uuid7, editable=False)
     topic_name = models.CharField(null=False)
     topic_description = models.CharField(null=False)
+    topic_rules = models.CharField()
     subchannel_id = models.ForeignKey(Subchannel, on_delete=models.SET_NULL, related_name='topic_contents', null=True)
     created_by = models.ForeignKey(CustomUser, on_delete=models.SET_NULL, null=True)
 
@@ -134,6 +136,7 @@ class Discussion(models.Model):
     discussion_uuid = models.UUIDField(primary_key=False, default=uuid.uuid7, editable=False)
     discussion_name = models.CharField(null=False, default='')    
     discussion_message = models.CharField(null=False)
+    discussion_rules = models.CharField()
     topic_id = models.ForeignKey(Topic, on_delete=models.SET_NULL, related_name='discussion_contents', null=True)
     # upvote_count =
     # downvote_count =
