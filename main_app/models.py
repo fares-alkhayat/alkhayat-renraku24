@@ -62,7 +62,7 @@ gender = [
 class CustomUser(AbstractUser):
      id = models.BigAutoField(primary_key=True, null=False)
      user_uuid = models.UUIDField(default=uuid.uuid7, null=False, editable=False)
-     about = models.CharField()
+     about = models.TextField()
      gender = models.CharField(choices=gender, null=False, default='M')
      country = CountryField()
      date_of_birth = models.DateField(default=date.today)
@@ -88,7 +88,7 @@ class Channel(models.Model):
     updated_timestamp = UnixTimeStampField(auto_now=True, use_numeric=True)
     channel_uuid = models.UUIDField(primary_key=False, default=uuid.uuid7, editable=False)
     channel_name = models.CharField(null=False)
-    channel_description = models.CharField(null=False)
+    channel_description = models.TextField(null=False)
     created_by = models.ForeignKey(CustomUser, on_delete=models.SET_NULL, null=True)
 
     def __str__(self) -> None:
@@ -102,8 +102,8 @@ class Subchannel(models.Model):
     updated_timestamp = UnixTimeStampField(auto_now=True, use_numeric=True)
     subchannel_uuid = models.UUIDField(primary_key=False, default=uuid.uuid7, editable=False)
     subchannel_name = models.CharField(null=False)
-    subchannel_description = models.CharField(null=False)
-    subchannel_rules = models.CharField()
+    subchannel_description = models.TextField(null=False)
+    subchannel_rules = models.TextField()
     created_by = models.ForeignKey(CustomUser, on_delete=models.SET_NULL, null=True)
     channel_id = models.ForeignKey(Channel, on_delete=models.SET_NULL, related_name='subchannel_contents', null=True)
 
@@ -118,8 +118,8 @@ class Topic(models.Model):
     updated_timestamp = UnixTimeStampField(auto_now=True, use_numeric=True)
     topic_uuid = models.UUIDField(primary_key=False, default=uuid.uuid7, editable=False)
     topic_name = models.CharField(null=False)
-    topic_description = models.CharField(null=False)
-    topic_rules = models.CharField()
+    topic_description = models.TextField(null=False)
+    topic_rules = models.TextField()
     subchannel_id = models.ForeignKey(Subchannel, on_delete=models.SET_NULL, related_name='topic_contents', null=True)
     created_by = models.ForeignKey(CustomUser, on_delete=models.SET_NULL, null=True)
 
@@ -135,8 +135,8 @@ class Discussion(models.Model):
     updated_timestamp = UnixTimeStampField(auto_now=True, use_numeric=True)
     discussion_uuid = models.UUIDField(primary_key=False, default=uuid.uuid7, editable=False)
     discussion_name = models.CharField(null=False, default='')    
-    discussion_message = models.CharField(null=False)
-    discussion_rules = models.CharField()
+    discussion_message = models.TextField(null=False)
+    discussion_rules = models.TextField()
     topic_id = models.ForeignKey(Topic, on_delete=models.SET_NULL, related_name='discussion_contents', null=True)
     # upvote_count =
     # downvote_count =
@@ -152,7 +152,7 @@ class Message(models.Model):
     created_timestamp = UnixTimeStampField(auto_now_add=True, use_numeric=True)
     updated_timestamp = UnixTimeStampField(auto_now=True, use_numeric=True)
     message_uuid = models.UUIDField(primary_key=False, default=uuid.uuid7, editable=False)
-    message_text = models.CharField(null=False)
+    message_text = models.TextField(null=False)
     discussion_id = models.ForeignKey(Discussion, on_delete=models.SET_NULL, related_name='message_of_discussion', null=True)
     # upvote_count =
     # downvote_count =
